@@ -9,8 +9,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir /tmp/out
-          unzip -q Salt-pro.zip -d /tmp/out
+          unzip -q Salt-pro.zip -d /tmp/out -x "*.github/*"
           rm -rf /tmp/out/__MACOSX
+          rm -rf /tmp/out/*/.github /tmp/out/.github
           if [ "$(ls -A /tmp/out | wc -l)" -eq 1 ] && [ -d "/tmp/out/$(ls /tmp/out)" ]; then
             cp -a /tmp/out/*/. .
           else
