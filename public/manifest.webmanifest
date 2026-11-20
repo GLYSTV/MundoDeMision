@@ -1,0 +1,18 @@
+{
+  "name": "SALT-PRO",
+  "short_name": "SALT-PRO",
+  "description": "Plataforma multimedia premium de TV en vivo, películas y series.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060608",
+  "theme_color": "#E50914",
+  "icons": [
+    {
+      "src": "/icons/salt-pro-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
