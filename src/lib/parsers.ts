@@ -93,6 +93,8 @@ export function parseM3U(
   const lines = content.split(/\r?\n/);
   const channels: ParsedChannel[] = [];
   const vodItems: ParsedVodItem[] = [];
+  // O(1) series lookup avoids quadratic scans on large episode playlists.
+  const seriesByTitle = new Map<string, ParsedVodItem>();
 
   let currentExtInf: string | null = null;
 
@@ -152,11 +154,8 @@ export function parseM3U(
             ? epMatch[4].replace(/^[\s\-:]+/, "").trim()
             : `Episodio ${epNum}`;
 
-        let existingSeries = vodItems.find(
-          (v) =>
-            v.type === "series" &&
-            v.title.toLowerCase() === seriesTitle.toLowerCase()
-        );
+        const seriesKey = seriesTitle.toLocaleLowerCase();
+        let existingSeries = seriesByTitle.get(seriesKey);
 
         if (!existingSeries) {
           existingSeries = {
@@ -180,6 +179,7 @@ export function parseM3U(
             episodes: [],
           };
           vodItems.push(existingSeries);
+          seriesByTitle.set(seriesKey, existingSeries);
         }
 
         existingSeries.episodes = existingSeries.episodes || [];

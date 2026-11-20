@@ -24,3 +24,17 @@ This mechanism updates the web app hosted on the same deployment origin; it does
 ## GitHub
 
 Keep this repository private until security review is complete. Do not commit `.env` files, credentials, playlist/source access tokens, or user data. GitHub Actions runs typecheck and build checks for pushes and pull requests to `main`.
+
+
+## Importación de catálogos grandes
+
+La importación de fuentes guarda canales, VOD, episodios y EPG en lotes de hasta
+400 filas por sentencia para reducir el número de viajes a PostgreSQL/Neon.
+El parser M3U también mantiene un índice de series para evitar búsquedas
+cuadráticas al agrupar episodios.
+
+**Límite importante:** el límite real de duración de una petición depende del
+plan y la configuración de Vercel. Para listas de decenas de miles de elementos,
+se recomienda ejecutar la importación en tareas reanudables por bloques con
+estado persistido; el procesamiento por lotes de base de datos no elimina por sí
+solo los límites de tamaño de petición, memoria ni tiempo de ejecución.

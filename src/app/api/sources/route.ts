@@ -11,6 +11,8 @@ import { eq, desc } from "drizzle-orm";
 import { parseM3U, parseJSONCatalog, parseXMLTV } from "@/lib/parsers";
 
 export const dynamic = "force-dynamic";
+// Vercel applies the plan-specific execution ceiling even when this is higher.
+export const maxDuration = 60;
 
 async function fetchRemoteText(url: string): Promise<string> {
   const controller = new AbortController();
@@ -31,6 +33,19 @@ async function fetchRemoteText(url: string): Promise<string> {
   }
 }
 
+// PostgreSQL/Neon accepts multi-row inserts, but keep batches moderate so
+// a large playlist does not create oversized SQL statements.
+const INSERT_BATCH_SIZE = 400;
+
+async function insertInBatches<T>(
+  rows: T[],
+  insertBatch: (batch: T[]) => Promise<unknown>
+) {
+  for (let offset = 0; offset < rows.length; offset += INSERT_BATCH_SIZE) {
+    await insertBatch(rows.slice(offset, offset + INSERT_BATCH_SIZE));
+  }
+}
+
 async function ingestParsedData(
   sourceId: number,
   sourceType: string,
@@ -38,168 +53,91 @@ async function ingestParsedData(
   targetMode: "auto" | "live" | "movies" | "series"
 ) {
   let insertedCount = 0;
+  let parsed;
 
   if (sourceType === "m3u") {
-    const parsed = parseM3U(rawContent, targetMode);
-    if (parsed.channels.length > 0) {
-      await db.insert(channels).values(
-        parsed.channels.map((c) => ({
-          sourceId,
-          name: c.name,
-          logoUrl: c.logoUrl,
-          category: c.category,
-          streamUrl: c.streamUrl,
-          epgChannelId: c.epgChannelId,
-          language: c.language,
-          quality: c.quality,
-          isActive: true,
-        }))
-      );
-      insertedCount += parsed.channels.length;
-    }
-
-    for (const v of parsed.vodItems) {
-      const [insertedVod] = await db
-        .insert(vodItems)
-        .values({
-          sourceId,
-          type: v.type,
-          section: v.section,
-          title: v.title,
-          synopsis: v.synopsis,
-          year: v.year,
-          genre: v.genre,
-          quality: v.quality,
-          posterUrl: v.posterUrl,
-          backdropUrl: v.backdropUrl,
-          streamUrl: v.streamUrl,
-          durationSeconds: v.durationSeconds,
-          audioTracks: v.audioTracks,
-          subtitleTracks: v.subtitleTracks,
-          isFeatured: v.isFeatured,
-        })
-        .returning();
-
-      insertedCount += 1;
-
-      if (v.episodes && v.episodes.length > 0) {
-        await db.insert(episodes).values(
-          v.episodes.map((ep) => ({
-            vodId: insertedVod.id,
-            seasonNumber: ep.seasonNumber,
-            episodeNumber: ep.episodeNumber,
-            title: ep.title,
-            synopsis: ep.synopsis,
-            durationSeconds: ep.durationSeconds,
-            streamUrl: ep.streamUrl,
-            thumbnailUrl: ep.thumbnailUrl,
-          }))
-        );
-      }
-    }
+    parsed = parseM3U(rawContent, targetMode);
   } else if (sourceType === "json") {
-    const jsonParsed = JSON.parse(rawContent);
-    const parsed = parseJSONCatalog(jsonParsed);
-
-    if (parsed.channels.length > 0) {
-      await db.insert(channels).values(
-        parsed.channels.map((c) => ({
-          sourceId,
-          name: c.name,
-          logoUrl: c.logoUrl,
-          category: c.category,
-          streamUrl: c.streamUrl,
-          epgChannelId: c.epgChannelId,
-          language: c.language,
-          quality: c.quality,
-          isActive: true,
-        }))
-      );
-      insertedCount += parsed.channels.length;
-    }
-
-    for (const v of parsed.vodItems) {
-      const [insertedVod] = await db
-        .insert(vodItems)
-        .values({
-          sourceId,
-          type: v.type,
-          section: v.section,
-          title: v.title,
-          synopsis: v.synopsis,
-          year: v.year,
-          genre: v.genre,
-          quality: v.quality,
-          posterUrl: v.posterUrl,
-          backdropUrl: v.backdropUrl,
-          streamUrl: v.streamUrl,
-          durationSeconds: v.durationSeconds,
-          audioTracks: v.audioTracks,
-          subtitleTracks: v.subtitleTracks,
-          isFeatured: v.isFeatured,
-        })
-        .returning();
-
-      insertedCount += 1;
-
-      if (v.episodes && v.episodes.length > 0) {
-        await db.insert(episodes).values(
-          v.episodes.map((ep) => ({
-            vodId: insertedVod.id,
-            seasonNumber: ep.seasonNumber,
-            episodeNumber: ep.episodeNumber,
-            title: ep.title,
-            synopsis: ep.synopsis,
-            durationSeconds: ep.durationSeconds,
-            streamUrl: ep.streamUrl,
-            thumbnailUrl: ep.thumbnailUrl,
-          }))
-        );
-      }
-    }
-
-    if (parsed.epgPrograms.length > 0) {
-      await db.insert(epgPrograms).values(
-        parsed.epgPrograms.map((p) => ({
-          sourceId,
-          epgChannelId: p.epgChannelId,
-          title: p.title,
-          description: p.description,
-          category: p.category,
-          startTime: p.startTime,
-          endTime: p.endTime,
-        }))
-      );
-      insertedCount += parsed.epgPrograms.length;
-    }
+    parsed = parseJSONCatalog(JSON.parse(rawContent));
   } else if (sourceType === "epg") {
-    let programs = [];
     const trimmed = rawContent.trim();
     if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
       const jsonObj = JSON.parse(trimmed);
-      const parsed = parseJSONCatalog(
-        Array.isArray(jsonObj) ? { epg: jsonObj } : jsonObj
-      );
-      programs = parsed.epgPrograms;
+      parsed = parseJSONCatalog(Array.isArray(jsonObj) ? { epg: jsonObj } : jsonObj);
     } else {
-      programs = parseXMLTV(rawContent);
+      parsed = { channels: [], vodItems: [], epgPrograms: parseXMLTV(rawContent) };
     }
-
-    if (programs.length > 0) {
-      await db.insert(epgPrograms).values(
-        programs.map((p) => ({
-          sourceId,
-          epgChannelId: p.epgChannelId,
-          title: p.title,
-          description: p.description,
-          category: p.category,
-          startTime: p.startTime,
-          endTime: p.endTime,
-        }))
-      );
-      insertedCount += programs.length;
-    }
+  } else {
+    throw new Error("Tipo de fuente no compatible");
   }
+
+  const channelRows = parsed.channels.map((c) => ({
+    sourceId,
+    name: c.name,
+    logoUrl: c.logoUrl,
+    category: c.category,
+    streamUrl: c.streamUrl,
+    epgChannelId: c.epgChannelId,
+    language: c.language,
+    quality: c.quality,
+    isActive: true,
+  }));
+  await insertInBatches(channelRows, (batch) => db.insert(channels).values(batch));
+  insertedCount += channelRows.length;
+
+  // Insert VOD rows in batches and keep returned IDs aligned with parsed items
+  // so episode rows can be linked without one database round-trip per title.
+  const vodRows = parsed.vodItems.map((v) => ({
+    sourceId,
+    type: v.type,
+    section: v.section,
+    title: v.title,
+    synopsis: v.synopsis,
+    year: v.year,
+    genre: v.genre,
+    quality: v.quality,
+    posterUrl: v.posterUrl,
+    backdropUrl: v.backdropUrl,
+    streamUrl: v.streamUrl,
+    durationSeconds: v.durationSeconds,
+    audioTracks: v.audioTracks,
+    subtitleTracks: v.subtitleTracks,
+    isFeatured: v.isFeatured,
+  }));
+
+  const insertedVodRows: Array<{ id: number }> = [];
+  for (let offset = 0; offset < vodRows.length; offset += INSERT_BATCH_SIZE) {
+    const batch = vodRows.slice(offset, offset + INSERT_BATCH_SIZE);
+    const returned = await db.insert(vodItems).values(batch).returning({ id: vodItems.id });
+    insertedVodRows.push(...returned);
+  }
+  insertedCount += insertedVodRows.length;
+
+  const episodeRows = parsed.vodItems.flatMap((v, index) =>
+    (v.episodes || []).map((ep) => ({
+      vodId: insertedVodRows[index].id,
+      seasonNumber: ep.seasonNumber,
+      episodeNumber: ep.episodeNumber,
+      title: ep.title,
+      synopsis: ep.synopsis,
+      durationSeconds: ep.durationSeconds,
+      streamUrl: ep.streamUrl,
+      thumbnailUrl: ep.thumbnailUrl,
+    }))
+  );
+  await insertInBatches(episodeRows, (batch) => db.insert(episodes).values(batch));
+
+  const epgRows = parsed.epgPrograms.map((p) => ({
+    sourceId,
+    epgChannelId: p.epgChannelId,
+    title: p.title,
+    description: p.description,
+    category: p.category,
+    startTime: p.startTime,
+    endTime: p.endTime,
+  }));
+  await insertInBatches(epgRows, (batch) => db.insert(epgPrograms).values(batch));
+  insertedCount += epgRows.length;
 
   return insertedCount;
 }
