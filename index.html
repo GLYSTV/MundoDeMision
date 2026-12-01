@@ -95,6 +95,11 @@ kbd { display: inline-block; font-family: inherit; font-size: 9px; background: v
   .pad button { min-width: 62px; height: 62px; font-size: 22px; }
   .pad .act { min-width: 76px; font-size: 9px; }
   .pad .jump { min-width: 96px; }
+  .screen { gap: 8px; padding: 6px 12px; justify-content: center; }
+  .screen h2 { font-size: clamp(12px, 5vh, 22px); }
+  .screen p { font-size: clamp(7px, 2.6vh, 11px); line-height: 1.7; }
+  .go { font-size: clamp(9px, 3vh, 12px); padding: 8px 16px; }
+  .toast { top: 44px; font-size: clamp(7px, 2.4vh, 10px); padding: 5px 9px; }
 }
 @media (prefers-reduced-motion: reduce) { .phone { animation: none; transform: rotate(-90deg); } }
 @media (hover: hover) and (pointer: fine) { .pad { display: none; } }
