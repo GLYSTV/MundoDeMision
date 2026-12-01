@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mundo de Misión</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
@@ -16,6 +21,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body {
   background: var(--bg);
   color: var(--fg);
@@ -106,6 +112,8 @@ kbd { display: inline-block; font-family: inherit; font-size: 9px; background: v
 @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 </style>
 
+</head>
+<body>
 <div class="wrap">
   <header class="top">
     <div>
@@ -814,3 +822,6 @@ kbd { display: inline-block; font-family: inherit; font-size: 9px; background: v
   requestAnimationFrame(frame);
 })();
 </script>
+
+</body>
+</html>
