@@ -17,32 +17,40 @@ jobs:
 
       - name: Descomprimir proyecto
         run: |
-          ZIP_FILE="MUNDO_DE_MISION_CAPACITOR_GITHUB.zip"
+          ZIP_FILE="MUNDO_DE_MISION.zip"
 
           if [ ! -f "$ZIP_FILE" ]; then
             echo "ERROR: No se encontró $ZIP_FILE"
+            echo "Archivos disponibles:"
+            ls -la
             exit 1
           fi
 
           mkdir -p /tmp/out
-
           unzip -q "$ZIP_FILE" -d /tmp/out
-
           rm -rf /tmp/out/__MACOSX
 
-          # Detectar si el ZIP contiene una carpeta principal
-          if [ "$(find /tmp/out -mindepth 1 -maxdepth 1 | wc -l)" -eq 1 ] && \
+          ROOT_COUNT=$(find /tmp/out -mindepth 1 -maxdepth 1 | wc -l)
+
+          if [ "$ROOT_COUNT" -eq 1 ] && \
              [ -d "$(find /tmp/out -mindepth 1 -maxdepth 1 -type d)" ]; then
-            ROOT_DIR="$(find /tmp/out -mindepth 1 -maxdepth 1 -type d)"
+            ROOT_DIR=$(find /tmp/out -mindepth 1 -maxdepth 1 -type d)
             cp -a "$ROOT_DIR"/. .
           else
             cp -a /tmp/out/. .
           fi
 
-          # Eliminar el ZIP después de extraerlo
           rm -f "$ZIP_FILE"
 
-      - name: Guardar cambios en GitHub
+          echo "Contenido instalado:"
+          ls -la
+          echo "Comprobando archivos principales:"
+          test -f package.json
+          test -f capacitor.config.json
+          test -f www/index.html
+          test -f .github/workflows/build-apk.yml
+
+      - name: Guardar cambios
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
