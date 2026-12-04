@@ -1,0 +1,18 @@
+{
+  "name": "mundo-de-mision",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Juego Mundo de Misión para Android y Android TV",
+  "scripts": {
+    "android:init": "cap add android",
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0"
+  }
+}
