@@ -50,6 +50,7 @@ jobs:
           test -f www/index.html
           test -f .github/workflows/build-apk.yml
 
+      
       - name: Guardar cambios
         run: |
           git config user.name "github-actions[bot]"
@@ -57,10 +58,13 @@ jobs:
 
           git add -A
 
+          # No intentar subir el workflow de compilación
+          git reset -- .github/workflows/build-apk.yml
+
           if git diff --cached --quiet; then
             echo "No hay cambios para guardar."
           else
             git commit -m "Instalar proyecto MUNDO DE MISION"
             git push
           fi
-          
+
