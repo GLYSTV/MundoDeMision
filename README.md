@@ -1,25 +1,12 @@
-# Mundo de Misión — edición WebGL 3D mejorada
+# Mundo de Misión
 
-Esta edición incorpora un renderizador WebGL 3D procedural de mayor detalle, sin dependencias externas. El motor original del juego continúa siendo responsable de la física, colisiones, controles, misiones, enemigos, monedas, poderes y progreso guardado.
+Juego de aventuras con 20 misiones (Canvas 2D). Estilo visual renovado: portada con el arte oficial, HUD y botones con relieve, colores vivos.
 
-## Cambios visuales
-- Modelos 3D procedurales más suaves y detallados para el protagonista, enemigos, objetos y decoración.
-- Protagonista con sudadera roja, mochila, extremidades articuladas, rostro y animación de carrera.
-- Iluminación difusa, brillo especular moderado y niebla atmosférica.
-- Cámara en perspectiva, montañas, nubes, sol y planos de profundidad.
-- Árboles, rocas, flores, plataformas, monedas y efectos ambientales con volumen.
-- Mejor adaptación de los tipos reales de decoración del motor original.
-
-## Compatibilidad y límites
-- No modifica las 20 misiones ni la lógica de juego original.
-- No requiere conexión para descargar bibliotecas durante la ejecución.
-- Si WebGL no está disponible o se pierde el contexto gráfico, se muestra el Canvas 2D original.
-- Los modelos son geometría procedural low-poly suavizada; no son todavía modelos artísticos externos de alta fidelidad ni una producción equivalente a un juego AAA.
+## Cambios de esta versión
+- Se eliminó el renderizador WebGL 3D (se veía bloque/feo); vuelve el motor 2D original, mucho más detallado.
+- Portada con `title-art.webp` (el arte profesional del icono).
+- HUD, botones táctiles, barra de progreso y títulos con estilo caricatura.
+- Viñeta oscura reducida para colores más brillantes.
 
 ## Compilar APK
-En GitHub Actions ejecuta el flujo `Crear APK - Mundo de Misión` con `workflow_dispatch`, o sube los cambios a la rama `main`.
-
-
-## Actualización 3D Comercial (procedural)
-
-Esta edición mejora el renderizador WebGL con sombreado procedural de superficie, variación de materiales, luz especular y de borde, vegetación con movimiento sutil, detalles adicionales del protagonista y partículas ambientales animadas. Se mantienen el motor de juego 2D, sus misiones, colisiones, controles y guardado. Los modelos siguen siendo geometría procedural de bajo/medio poligonaje; no se incluyen modelos externos de alta resolución ni se afirma una conversión completa a un motor 3D comercial.
+GitHub Actions: flujo `Crear APK - Mundo de Misión` (workflow_dispatch o push a main).

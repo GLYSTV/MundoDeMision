@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mundo de Misión</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Rajdhani:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rajdhani:wght@500;600;700&display=swap">
 <style>
 /* Layout: one centered column. Title, glass HUD with icon tools, progress bar, game stage with round thumb buttons, key legend. Single dark look by choice. */
 :root {
@@ -127,6 +127,50 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
 .oxyTrack i { display:block; width:100%; height:100%; background:#55e6ed; transition:width .12s linear; }
 .treasure { color:#b9f4ff; }
 @media (max-width:520px) { .oxygen { min-width:84px; gap:3px; } .oxyTrack { width:32px; } }
+
+/* ===== Estilo aventura: colorido, redondeado, botones con volumen ===== */
+:root { --ink: #0f2f6b; --blue1: #3b8fe8; --blue2: #1d5bb5; --gold: #ffd23f; }
+body { background: radial-gradient(120% 80% at 50% -10%, #58b4ff 0%, #2a73d1 45%, #123a82 100%); background-attachment: fixed; }
+h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet MS', system-ui, sans-serif; font-weight: 400; letter-spacing: .02em; background: none; color: var(--gold);
+  -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 0 var(--ink), 0 8px 14px rgba(0,0,0,.35); }
+.sub { color: #dff0ff; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.hud { background: linear-gradient(180deg, var(--blue1), var(--blue2)); border: 3px solid var(--ink); border-radius: 999px; box-shadow: 0 4px 0 var(--ink), 0 10px 18px rgba(0,0,0,.3), inset 0 2px 0 rgba(255,255,255,.35); }
+.hud b { color: var(--gold); text-shadow: 0 2px 0 var(--ink); font-size: 1.1em; }
+.lbl { color: #cfe6ff; }
+.tool { background: linear-gradient(180deg, #7cc0ff, #3b8fe8); border: 2px solid var(--ink); box-shadow: 0 3px 0 var(--ink); }
+.tool:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.track { background: rgba(8,30,70,.55); border: 2px solid var(--ink); height: 12px; border-radius: 8px; }
+.bar { color: #e6f3ff; }
+.cwrap { border: 4px solid var(--ink); border-radius: 22px; box-shadow: 0 6px 0 var(--ink), 0 18px 36px rgba(0,0,0,.4); }
+.keys { background: rgba(10,40,95,.55); border: 2px solid var(--ink); color: #dff0ff; border-radius: 16px; }
+.go { background: linear-gradient(180deg, #ffe46b, #ffb21e); color: #4a2600; border: 3px solid var(--ink); font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 400; letter-spacing: .06em; box-shadow: 0 5px 0 var(--ink), 0 10px 16px rgba(0,0,0,.3), inset 0 2px 0 rgba(255,255,255,.7); }
+.go:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+.chip { background: linear-gradient(180deg, #5aa8f5, #2a66c4); border: 2px solid var(--ink); color: #fff; box-shadow: 0 2px 0 var(--ink); }
+.chip.done { background: linear-gradient(180deg, #5fe08a, #1f9d52); color: #fff; border-color: var(--ink); }
+.chip.sel { background: linear-gradient(180deg, #ffe46b, #ffb21e); color: #4a2600; border-color: var(--ink); }
+
+/* Botones táctiles con relieve */
+.pb { backdrop-filter: none; -webkit-backdrop-filter: none; border: 3px solid #fff; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.35);
+  background: radial-gradient(circle at 35% 25%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%), linear-gradient(180deg, #4d9cf0, #2358b8);
+  box-shadow: 0 6px 0 var(--ink), 0 12px 16px rgba(0,0,0,.35); transition: transform .06s, box-shadow .06s; opacity: .95; }
+.pb.run { background: radial-gradient(circle at 35% 25%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%), linear-gradient(180deg, #3fe0b4, #12997a); }
+.pb.jump { background: radial-gradient(circle at 35% 25%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%), linear-gradient(180deg, #ffb347, #d9640f); }
+.pb.atk { background: radial-gradient(circle at 35% 25%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%), linear-gradient(180deg, #b985ff, #6a2fc8); }
+.pb.on, .pb.on.run, .pb.on.jump, .pb.on.atk { transform: translateY(4px); box-shadow: 0 2px 0 var(--ink), 0 5px 8px rgba(0,0,0,.35); filter: brightness(1.12); border-color: #fff; }
+.pb.atk.off { opacity: .55; filter: grayscale(.4); }
+.pb span { font-family: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif; font-weight: 400; font-size: 12px; letter-spacing: .08em; }
+
+/* Pantalla de portada con el arte oficial */
+.screen .info { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; position: relative; z-index: 1; min-width: 0; }
+.screen .art { display: none; }
+.screen.cover { flex-direction: row; justify-content: center; align-items: center; gap: clamp(8px, 2.5vw, 28px); padding: 0 clamp(8px, 2vw, 24px); overflow: hidden; background: #0b2a5a; }
+.screen.cover::before { content: ''; position: absolute; inset: -30px; background: url(title-art.webp) center / cover; filter: blur(24px) saturate(1.3) brightness(.5); }
+.screen.cover .art { display: block; position: relative; z-index: 1; height: 94%; width: auto; aspect-ratio: 1; border-radius: 8%; box-shadow: 0 10px 30px rgba(0,0,0,.5); flex: none; }
+.screen.cover .info { flex: 1 1 0; }
+.screen.cover h2 { font-size: clamp(20px, 4vw, 38px); -webkit-text-stroke: 4px var(--ink); }
+.screen.cover p { text-shadow: 0 2px 4px rgba(0,0,0,.6); font-weight: 600; }
+.screen.cover .mlist { max-width: 22em; }
+@media (pointer: coarse) and (orientation: landscape) { .screen.cover { padding: 0 12px; gap: 12px; } .screen.cover .art { height: 92%; } .screen.cover h2 { font-size: clamp(16px, 7vh, 30px); -webkit-text-stroke: 3px var(--ink); } }
 </style>
 
 </head><body><div class="wrap">
@@ -156,10 +200,13 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
         <canvas id="game" aria-label="Juego Mundo de Misión"></canvas>
         <div class="toast" id="toast"></div>
         <div class="screen" id="screen">
-          <h2 id="ovTitle">Mundo de Misión</h2>
-          <p id="ovText"></p>
-          <button class="go" id="ovBtn" type="button">Jugar</button>
-          <div class="mlist" id="mlist" aria-label="Elegir misión"></div>
+          <img class="art" src="title-art.webp" alt="Mundo de Misión" draggable="false">
+          <div class="info">
+            <h2 id="ovTitle">Mundo de Misión</h2>
+            <p id="ovText"></p>
+            <button class="go" id="ovBtn" type="button">Jugar</button>
+            <div class="mlist" id="mlist" aria-label="Elegir misión"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -191,7 +238,7 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
   <button class="go" id="bFsLand" type="button">Forzar pantalla horizontal</button>
 </div>
 
-<script src="./renderer3d.js"></script>
+
 <script>
 (() => {
   const cv = document.getElementById('game');
@@ -470,7 +517,7 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
     const sx = 650 - camX * .03;
     ctx.fillStyle = rg(ctx, sx, 80, 0, 160, [[0, TH.sun + 'cc'], [1, TH.sun + '00']]); ctx.fillRect(sx - 170, -80, 340, 320);
     ctx.fillStyle = TH.sun; ctx.beginPath(); ctx.arc(sx, 80, 26, 0, TAU); ctx.fill();
-    tile(A.r[0], .12, GY + 30 - 300, 1600, 300); tile(A.r[1], .26, GY + 30 - 220, 1400, 220); tile(A.r[2], .5, GY + 30 - 150, 1200, 150);
+    tile(A.r[0], .12, GY + 30 - 300, 1600, 300); drawLandmarks(); tile(A.r[1], .26, GY + 30 - 220, 1400, 220); tile(A.r[2], .5, GY + 30 - 150, 1200, 150); if (TH.swim) drawReef();
   }
   function drawDecor() {
     for (const s of scenery) {
@@ -827,7 +874,7 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
     return nuevo;
   }
   function showScreen(title, text, btn, action) {
-    ovTitle.textContent = title; ovText.textContent = text; ovBtn.textContent = btn; ovAction = action || 'start'; screenEl.hidden = false; mlist.hidden = ovAction === 'resume'; drawChips();
+    ovTitle.textContent = title; ovText.textContent = text; ovBtn.textContent = btn; ovAction = action || 'start'; screenEl.hidden = false; screenEl.classList.toggle('cover', ovAction === 'start' && state === 'menu'); mlist.hidden = ovAction === 'resume'; drawChips();
   }
   function menuScreen() {
     showScreen('Misión ' + (mission + 1) + ': ' + TH.n, TH.d + '\nPoder: ' + TH.pn + '. ' + TH.tip, 'Jugar', 'start');
@@ -1210,6 +1257,88 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
     const off = ((camX * f) % w + w) % w;
     for (let x = -off; x < W; x += w) ctx.drawImage(img, x, y0, w, h);
   }
+
+  // ---------- paisajes: castillo, cascadas, ruinas, delfines, corales, cofres ----------
+  function par(f, period, x0) { return ((x0 - camX * f) % period + period) % period - 260; }
+  function castleAt(x, y, sc, a, c1, c2) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.globalAlpha = a;
+    const tw = (cx, w, h, roof) => {
+      ctx.fillStyle = lg(ctx, cx - w / 2, 0, cx + w / 2, 0, [[0, c1], [1, c2]]); ctx.fillRect(cx - w / 2, -h, w, h);
+      ctx.fillStyle = roof; ctx.beginPath(); ctx.moveTo(cx - w * .65, -h); ctx.lineTo(cx, -h - w * 1.3); ctx.lineTo(cx + w * .65, -h); ctx.fill();
+      ctx.fillStyle = 'rgba(20,30,60,.55)'; rr(ctx, cx - 3, -h * .6, 6, 12, 3); ctx.fill();
+    };
+    ctx.fillStyle = c2; ctx.fillRect(-70, -60, 140, 60);
+    tw(-60, 26, 110, '#2f5fd0'); tw(-18, 30, 150, '#3b72e8'); tw(30, 34, 125, '#2f5fd0'); tw(68, 24, 90, '#3b72e8');
+    ctx.strokeStyle = '#444'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-18, -150 - 39); ctx.lineTo(-18, -150 - 58); ctx.stroke();
+    ctx.fillStyle = '#e63946'; ctx.beginPath(); ctx.moveTo(-18, -208); ctx.lineTo(-4, -203); ctx.lineTo(-18, -198); ctx.fill();
+    ctx.restore();
+  }
+  function waterfallAt(x, y, h, col) {
+    ctx.fillStyle = lg(ctx, 0, y, 0, y + h, [[0, '#6a7a6a'], [1, '#3e4a44']]); rr(ctx, x - 46, y - 8, 92, h + 8, 10); ctx.fill();
+    ctx.fillStyle = '#58b84a'; rr(ctx, x - 50, y - 14, 100, 14, 7); ctx.fill();
+    const g = lg(ctx, 0, y, 0, y + h, [[0, '#ffffff'], [1, col]]); ctx.fillStyle = g; ctx.fillRect(x - 14, y, 28, h);
+    ctx.fillStyle = 'rgba(255,255,255,.5)';
+    for (let i = 0; i < 5; i++) { const yy = y + ((t * 2.2 + i * h / 5) % h); ctx.fillRect(x - 10 + (i % 3) * 7, yy, 3, 14); }
+    ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.ellipse(x, y + h, 34 + Math.sin(t * .08) * 3, 10, 0, 0, TAU); ctx.fill();
+  }
+  function coral(x, y, s, c) {
+    ctx.strokeStyle = c; ctx.lineCap = 'round'; ctx.lineWidth = 6 * s;
+    for (let i = -2; i <= 2; i++) { const sw = Math.sin(t * .04 + x * .01 + i) * 3; ctx.beginPath(); ctx.moveTo(x + i * 5 * s, y); ctx.quadraticCurveTo(x + i * 12 * s + sw, y - 30 * s, x + i * 16 * s + sw, y - (46 - Math.abs(i) * 7) * s); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.arc(x + i * 16 * s, y - (46 - Math.abs(i) * 7) * s, 3 * s, 0, TAU); ctx.fill(); }
+  }
+  function fish(x, y, dir, c) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(dir, 1); ctx.fillStyle = c;
+    ctx.beginPath(); ctx.ellipse(0, 0, 9, 5, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(-15, -5 + Math.sin(t * .3 + x) * 2); ctx.lineTo(-15, 5); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillRect(1, -5, 2.5, 10); ctx.fillStyle = '#123'; ctx.beginPath(); ctx.arc(5, -1, 1.2, 0, TAU); ctx.fill(); ctx.restore();
+  }
+  function dolphin(x, y, dir) {
+    ctx.save(); ctx.translate(x, y + Math.sin(t * .05) * 8); ctx.scale(dir, 1); ctx.rotate(Math.sin(t * .05 + 1) * .18);
+    ctx.fillStyle = '#3d8fe0'; ctx.beginPath(); ctx.ellipse(0, 0, 38, 12, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(34, -2); ctx.quadraticCurveTo(52, -4, 56, -12); ctx.quadraticCurveTo(48, 0, 54, 10); ctx.quadraticCurveTo(46, 6, 34, 4); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-34, -2); ctx.quadraticCurveTo(-52, -2, -50, 4); ctx.quadraticCurveTo(-42, 4, -34, 4); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-6, -10); ctx.quadraticCurveTo(0, -26, 12, -10); ctx.fill();
+    ctx.fillStyle = '#e8f6ff'; ctx.beginPath(); ctx.ellipse(-4, 5, 30, 6, 0, 0, Math.PI); ctx.fill();
+    ctx.fillStyle = '#10264a'; ctx.beginPath(); ctx.arc(-30, -2, 2, 0, TAU); ctx.fill(); ctx.restore();
+  }
+  function drawReef() {
+    const pal = ['#ff6fa8', '#b56cff', '#ff9a3c', '#ff5a6a'];
+    for (let i = 0; i < 7; i++) coral(par(.55, 1500, i * 230 + 40), GY + 8, 1.2 + (i % 3) * .3, pal[i % 4]);
+  }
+  function drawLandmarks() {
+    if (mission === 8) return;
+    if (TH && TH.swim) {
+      ctx.fillStyle = 'rgba(190,255,255,.10)';
+      for (let i = 0; i < 4; i++) { const x = par(.08, 1100, i * 300 + 80) + Math.sin(t * .01 + i) * 20; ctx.beginPath(); ctx.moveTo(x, -50); ctx.lineTo(x + 50, -50); ctx.lineTo(x + 170, 400); ctx.lineTo(x + 20, 400); ctx.fill(); }
+      const rx = par(.22, 1700, 500);
+      ctx.fillStyle = 'rgba(70,160,180,.6)'; ctx.fillRect(rx, GY - 110, 22, 110); ctx.fillRect(rx + 88, GY - 110, 22, 110);
+      ctx.beginPath(); ctx.arc(rx + 55, GY - 108, 55, Math.PI, 0); ctx.fill(); ctx.fillStyle = 'rgba(8,60,90,.7)'; ctx.beginPath(); ctx.arc(rx + 55, GY - 108, 32, Math.PI, 0); ctx.fill(); ctx.fillRect(rx + 23, GY - 108, 64, 108);
+      const dx = (t * .9 + 200) % 1500 - 200; dolphin(dx - camX * .15, 110 + Math.sin(dx * .01) * 20, 1);
+      for (let k = 0; k < 7; k++) { const fx = (t * (.5 + k % 3 * .15) + k * 190) % 1300 - 150; fish(fx - camX * .3, 90 + k * 38 + Math.sin(t * .03 + k) * 8, 1, k % 2 ? '#ff8a2a' : '#ffc23a'); }
+      ctx.fillStyle = 'rgba(220,255,255,.55)';
+      for (let i = 0; i < 14; i++) { const bx = par(.35, 1300, i * 97), by = 420 - ((t * (.6 + i % 4 * .25) + i * 53) % 440); ctx.beginPath(); ctx.arc(bx + Math.sin(t * .05 + i) * 5, by, 2 + i % 3, 0, TAU); ctx.fill(); }
+      return;
+    }
+    const c1 = TH && TH.far ? TH.far[0] : '#c9d4ea', c2 = TH && TH.far ? TH.far[1] : '#8a9ac0';
+    const warm = TH && TH.liq && /^#(f|e|c)/i.test(TH.liq[1]) && mission !== 2 && mission !== 17;
+    castleAt(par(.14, 2000, 900), GY - 40, 1.25, .85, mission === 0 ? '#e8e2d2' : c1, mission === 0 ? '#b6aa94' : c2);
+    if (mission === 0 || mission === 3 || mission === 14) waterfallAt(par(.3, 1500, 250), GY - 190, 190, '#8fd8ff');
+    else if (warm) waterfallAt(par(.3, 1500, 250), GY - 150, 150, '#ff7a22');
+  }
+  function drawChests() {
+    for (const cx of [260, 1650, 3050]) {
+      if (cx < camX - 40 || cx > camX + W + 40 || gaps.some(g => cx + 18 > g[0] && cx - 18 < g[1])) continue;
+      const y = GY - 24;
+      ctx.fillStyle = '#7a4a1c'; rr(ctx, cx - 18, y + 8, 36, 18, 3); ctx.fill();
+      ctx.fillStyle = '#9a5f26'; ctx.beginPath(); ctx.ellipse(cx, y + 8, 18, 10, 0, Math.PI, 0); ctx.fill();
+      ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 3; ctx.strokeRect(cx - 18, y + 8, 36, 18); ctx.beginPath(); ctx.moveTo(cx - 18, y + 8); ctx.lineTo(cx + 18, y + 8); ctx.stroke();
+      ctx.fillStyle = '#ffd23f'; ctx.fillRect(cx - 3, y + 12, 6, 7);
+      ctx.fillStyle = '#ffe46b'; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(cx - 12 + i * 6, y + 2 - (i % 2) * 3, 3.5, 0, TAU); ctx.fill(); }
+      const sp = (Math.sin(t * .08 + cx) + 1) / 2; ctx.fillStyle = 'rgba(255,255,255,' + (.4 + sp * .6) + ')';
+      ctx.beginPath(); ctx.arc(cx + 8, y - 6 - sp * 4, 1.5 + sp * 1.5, 0, TAU); ctx.fill();
+    }
+  }
+
   function drawBackground() {
     if (mission > 0) { drawBG2(); return; }
     const sx = 650 - camX * 0.03;
@@ -1223,6 +1352,7 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
       ctx.drawImage(img, x, c[1], w, h);
     });
     tile(A.mount, .12, GY + 30 - 330, 1600, 330);
+    drawLandmarks();
     tile(A.mid, .26, GY + 30 - 250, 1400, 250);
     tile(A.forest, .5, GY + 30 - 190, 1200, 190);
   }
@@ -1591,7 +1721,7 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
     ctx.translate(sx, OY + sy);
     drawBackground();
     ctx.save(); ctx.translate(-camX, 0);
-    drawCastle(); drawLava(); drawGround(); drawScenery(); drawSpikes(); drawExtras(); drawFlag(); drawPrincess(); drawBlocks(); drawCoins();
+    drawCastle(); drawLava(); drawGround(); drawScenery(); drawChests(); drawSpikes(); drawExtras(); drawFlag(); drawPrincess(); drawBlocks(); drawCoins();
     for (const gem of pearls) if (!gem.got) {
       const bob = Math.sin(t * .055 + gem.phase) * 5;
       ctx.save(); ctx.translate(gem.x, gem.y + bob);
@@ -1608,7 +1738,7 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
     ctx.restore();
     drawOverlays();
     const v = ctx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * .95);
-    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,18,30,.34)');
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,30,60,.10)');
     ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
   }
 
