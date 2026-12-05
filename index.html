@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mundo de Misión</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mundo de Misión — Aventura 3D</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Rajdhani:wght@500;600;700&display=swap">
 <style>
@@ -36,7 +36,7 @@ h1, .screen h2 { font-family: 'Cinzel', Georgia, serif; font-weight: 700; letter
   background: linear-gradient(180deg, #ffe39a 0%, #f2b43a 55%, #b9791a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 h1 { font-size: clamp(22px, 4.6vw, 34px); }
 .sub { font-size: 15px; color: var(--muted); margin: 0; }
-.hud { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: clamp(14px, 3.2vw, 17px); font-weight: 600; letter-spacing: .03em; background: var(--panel); border: 1px solid var(--line); padding: 8px 12px; border-radius: 14px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.hud { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: clamp(14px, 3.2vw, 17px); font-weight: 600; letter-spacing: .03em; background: linear-gradient(135deg,rgba(24,39,49,.88),rgba(5,13,20,.82)); border: 1px solid rgba(255,224,164,.24); padding: 8px 12px; border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .hud b { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
 .lbl { color: var(--muted); text-transform: uppercase; font-size: .78em; letter-spacing: .1em; margin-right: 6px; }
 .it { display: inline-flex; align-items: center; gap: 6px; }
@@ -51,8 +51,8 @@ h1 { font-size: clamp(22px, 4.6vw, 34px); }
 #prog { height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #2fd4b8, #9be564 60%, #f2b43a); }
 .stage { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .view { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-.cwrap { position: relative; min-width: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0, 0, 0, .5); }
-canvas { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 10; background: #7fc4ee; touch-action: none; }
+.cwrap { position: relative; min-width: 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,226,164,.32); box-shadow: 0 18px 48px rgba(0,0,0,.62), 0 0 24px rgba(242,180,58,.10), inset 0 1px 0 rgba(255,255,255,.22); background:#101b24; }
+canvas { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 10; background: #7fc4ee; touch-action: none; filter: saturate(1.16) contrast(1.08); }
 .screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 16px; background: radial-gradient(ellipse at center, rgba(8, 18, 24, .78), rgba(5, 10, 14, .9)); overflow: auto; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 .screen h2 { font-size: clamp(26px, 6vw, 52px); }
 .screen p { margin: 0; font-size: clamp(15px, 2.6vw, 20px); line-height: 1.5; color: var(--fg); max-width: 34em; white-space: pre-line; }
@@ -63,18 +63,18 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .toast { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); max-width: 92%; background: rgba(8, 18, 24, .8); border: 1px solid var(--line); color: var(--fg); font-weight: 600; font-size: clamp(14px, 2.6vw, 18px); padding: 6px 14px; border-radius: 999px; text-align: center; pointer-events: none; opacity: 0; transition: opacity .25s; }
 .toast.show { opacity: 1; }
 .pad { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-.dirs, .acts { display: flex; align-items: flex-end; gap: 14px; }
-.pb { width: 74px; height: 74px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #fff; touch-action: none; -webkit-tap-highlight-color: transparent; padding: 0;
+.dirs, .acts { display: flex; align-items: flex-end; gap: 18px; }
+.pb { width: 88px; height: 88px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #fff; touch-action: none; -webkit-tap-highlight-color: transparent; padding: 0;
   background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .34), rgba(255, 255, 255, .06) 62%), rgba(18, 34, 44, .62);
   border: 2px solid rgba(255, 255, 255, .38); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   box-shadow: 0 8px 18px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .45); transition: transform .06s; }
-.pb svg { width: 30px; height: 30px; }
+.pb svg { width: 36px; height: 36px; }
 .pb span { font-weight: 700; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; line-height: 1; }
 .pb.on { transform: scale(.93); border-color: #fff; }
-.pb.run { width: 78px; height: 78px; background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .36), rgba(255, 255, 255, .04) 62%), rgba(26, 150, 132, .6); }
-.pb.jump { width: 94px; height: 94px; background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .4), rgba(255, 255, 255, .04) 62%), rgba(214, 128, 24, .66); }
-.pb.jump svg { width: 36px; height: 36px; }
-.pb.atk { width: 84px; height: 84px; background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .4), rgba(255, 255, 255, .04) 62%), rgba(122, 58, 200, .68); }
+.pb.run { width: 94px; height: 94px; background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .36), rgba(255, 255, 255, .04) 62%), rgba(26, 150, 132, .6); }
+.pb.jump { width: 110px; height: 110px; background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .4), rgba(255, 255, 255, .04) 62%), rgba(214, 128, 24, .66); }
+.pb.jump svg { width: 42px; height: 42px; }
+.pb.atk { width: 98px; height: 98px; background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .4), rgba(255, 255, 255, .04) 62%), rgba(122, 58, 200, .68); }
 .pb.on.atk { background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, .5), rgba(255, 255, 255, .1) 62%), rgba(164, 96, 246, .88); }
 .pb.atk.off { opacity: .5; }
 .pw svg { width: 18px; height: 18px; }
@@ -102,13 +102,13 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
   .cwrap { border: 0; border-radius: 0; box-shadow: none; }
   .view > .hud { position: absolute; top: 6px; left: 6px; right: 6px; z-index: 3; padding: 3px 10px; gap: 2px 14px; font-size: 14px; background: rgba(10, 20, 26, .6); border-radius: 12px; }
   .tool { width: 30px; height: 30px; }
-  .pad { position: absolute; left: max(14px, env(safe-area-inset-left, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); bottom: max(10px, env(safe-area-inset-bottom, 0px)); opacity: .8; z-index: 4; }
-  .pb { width: 62px; height: 62px; }
-  .pb svg { width: 25px; height: 25px; }
+  .pad { position: absolute; left: max(18px, env(safe-area-inset-left, 0px)); right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px)); opacity: .92; z-index: 4; }
+  .pb { width: 76px; height: 76px; }
+  .pb svg { width: 32px; height: 32px; }
   .pb span { font-size: 9px; }
-  .pb.run { width: 66px; height: 66px; }
-  .pb.jump { width: 80px; height: 80px; }
-  .pb.atk { width: 70px; height: 70px; }
+  .pb.run { width: 84px; height: 84px; }
+  .pb.jump { width: 98px; height: 98px; }
+  .pb.atk { width: 86px; height: 86px; }
   .screen { gap: 6px; padding: 6px 12px; }
   .screen h2 { font-size: clamp(20px, 8vh, 36px); }
   .screen p { font-size: clamp(11px, 4vh, 16px); line-height: 1.35; }
@@ -122,18 +122,25 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
 @media (pointer: coarse) and (orientation: landscape) { .chip { width: 28px; height: 28px; font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .phone { animation: none; transform: rotate(-90deg); } .toast { transition: none; } }
 @media (hover: hover) and (pointer: fine) { .pad { display: none; } }
+.oxygen { display:flex; align-items:center; gap:5px; min-width:112px; }
+.oxyTrack { display:inline-block; width:48px; height:8px; border-radius:8px; overflow:hidden; background:rgba(255,255,255,.2); }
+.oxyTrack i { display:block; width:100%; height:100%; background:#55e6ed; transition:width .12s linear; }
+.treasure { color:#b9f4ff; }
+@media (max-width:520px) { .oxygen { min-width:84px; gap:3px; } .oxyTrack { width:32px; } }
 </style>
 
 </head><body><div class="wrap">
   <header class="top">
     <h1>Mundo de Misión</h1>
-    <p class="sub">Cruza la cordillera, esquiva la lava y rescata a la princesa.</p>
+    <p class="sub">20 misiones: explora montañas, océanos y templos; derrota jefes y descubre tesoros secretos.</p>
   </header>
   <div class="stage" id="stage">
     <div class="view">
       <div class="hud">
         <span class="it"><i class="ico"></i><b id="hCoins">0</b></span>
         <span class="it hearts" id="hLives" aria-label="Vidas"></span>
+        <span class="it oxygen" id="hOxygen" hidden title="Oxígeno"><span>O₂</span><span class="oxyTrack"><i id="oxyFill"></i></span><b id="oxyNum">100%</b></span>
+        <span class="it treasure" id="hTreasure" hidden title="Perlas encontradas">💎 <b id="hTreasureN">0/5</b></span>
         <span class="it pw" id="hShield" hidden title="Escudo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20 6v6c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V6z" fill="#7fd6ff" stroke="#d8f4ff" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
         <span class="it pw" id="hAmmo" hidden title="Poder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5 13.5h6l-1.5 8L19 10h-6z" fill="#c9a2ff"/></svg><b id="hAmmoN">0</b></span>
         <span class="it"><span class="lbl">Puntos</span><b id="hScore">0</b></span>
@@ -144,7 +151,7 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
           <button class="tool" id="tFs" type="button" aria-label="Pantalla completa" hidden></button>
         </div>
       </div>
-      <div class="bar"><span>Inicio</span><div class="track"><div id="prog"></div></div><span>Castillo</span></div>
+      <div class="bar"><span>Inicio</span><div class="track"><div id="prog"></div></div><span>Meta</span></div>
       <div class="cwrap">
         <canvas id="game" aria-label="Juego Mundo de Misión"></canvas>
         <div class="toast" id="toast"></div>
@@ -299,7 +306,16 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
     { n: 'Fábrica de Engranajes', d: 'El Rey Sombra convirtió su fábrica en una trampa. Prensas gigantes y cañones vigilan cada paso.', pw: 'time', pn: 'Tiempo lento', tip: 'Z frena el tiempo 5 s (5 de poder): prensas, enemigos y disparos casi se detienen. Cruza entonces. Pisa para vencer.', pc: '#8ab4ff', seed: 83, sky: ['#2a2e38', '#4a505e', '#8a8f9a'], sun: '#ffb060', far: ['#5a606e', '#3a3e4a'], mid: ['#4a505e', '#2c303a'], near: ['#3a3e4a', '#1c1e26'], tint: ['#9aa4b4', .45], liq: ['#e8ff6a', '#8ae02a', '#2a8a1a', '#0a2a08'], cr: true, st: true, seg: [420, 560], gap: [90, 150], sp: .3, pp: .1, en: ['turret', 'w', 'bat'], fx: ['#ffd060', .8, -.3, 1.2], dc: ['#6a7080', '#8a90a0', '#50566a'], dk: ['arm'] },
     { n: 'Estación Espacial', d: 'La princesa está en una estación en órbita. Casi no hay gravedad: tus saltos son enormes.', pw: 'jet', pn: 'Mochila propulsora', tip: 'Mantén Z para flotar hacia arriba (gasta poder). Cae sobre los enemigos para vencerlos.', pc: '#9ab0ff', seed: 94, sky: ['#04040f', '#0a0a2a', '#1a1450'], sun: '#8a9aff', far: ['#2a2a5a', '#12122e'], mid: ['#22224a', '#0e0e28'], near: ['#181838', '#0a0a1c'], tint: ['#6a7aff', .35], nl: true, g: .3, jv: -9.6, fall: 7, seg: [220, 360], gap: [160, 260], sp: .3, pp: .3, en: ['bat', 'turret', 'bat'], fx: ['#ffffff', 0, .05, 1.5], dc: ['#5a6aff', '#8a5aff', '#3a4ad0'], dk: ['tri'], ob: .9, st: true },
     { n: 'Tormenta Eléctrica', d: 'Rayos caen del cielo y el viento empuja con fuerza. El rey vigila desde una torre de acero.', pw: 'chain', pn: 'Rayo en cadena', tip: 'Z dispara un rayo que atraviesa a varios enemigos. Las líneas punteadas avisan dónde caerá un rayo.', pc: '#ffee80', seed: 105, sky: ['#1a1c2e', '#3a4062', '#6a7498'], sun: '#aab4d8', far: ['#4a5070', '#2a2e48'], mid: ['#3a4060', '#202440'], near: ['#2a3050', '#12162c'], tint: ['#b0b8e8', .3], liq: ['#8aa0c8', '#3a5a8a', '#1a2a4a', '#080e20'], gust: 1.1, strike: true, seg: [320, 480], gap: [100, 160], sp: .5, pp: .5, en: ['w', 'bat', 'w'], fx: ['#aac4ff', -1.4, 9, 1.1], dc: ['#2a3050', '#3a4468', '#1a2038'], dk: ['tri'] },
-    { n: 'Cripta del Imán', d: 'La última cripta del Rey Sombra: cañones que no dejan de disparar y abismos de ácido.', pw: 'magnet', pn: 'Imán', tip: 'Z (3 de poder) destruye los disparos cercanos y atrae monedas. Pisa los cañones para destruirlos.', pc: '#e090ff', seed: 117, sky: ['#14081c', '#341248', '#6a2a6a'], sun: '#e08aff', far: ['#4a2060', '#241038'], mid: ['#3a1850', '#1c0c2c'], near: ['#2a1038', '#10061c'], tint: ['#c060ff', .35], liq: ['#f0a0ff', '#b040e0', '#6a1a9a', '#2a0840'], st: true, seg: [380, 520], gap: [100, 160], sp: .5, pp: .5, en: ['turret', 'turret', 'w', 'bat'], fx: ['#d890ff', .3, -.7, 1.6], dc: ['#4a2060', '#6a3080', '#341848'], dk: ['tri'] }
+    { n: 'Cripta del Imán', d: 'La última cripta del Rey Sombra: cañones que no dejan de disparar y abismos de ácido.', pw: 'magnet', pn: 'Imán', tip: 'Z (3 de poder) destruye los disparos cercanos y atrae monedas. Pisa los cañones para destruirlos.', pc: '#e090ff', seed: 117, sky: ['#14081c', '#341248', '#6a2a6a'], sun: '#e08aff', far: ['#4a2060', '#241038'], mid: ['#3a1850', '#1c0c2c'], near: ['#2a1038', '#10061c'], tint: ['#c060ff', .35], liq: ['#f0a0ff', '#b040e0', '#6a1a9a', '#2a0840'], st: true, seg: [380, 520], gap: [100, 160], sp: .5, pp: .5, en: ['turret', 'turret', 'w', 'bat'], fx: ['#d890ff', .3, -.7, 1.6], dc: ['#4a2060', '#6a3080', '#341848'], dk: ['tri'] },
+    { n: 'Arrecife de Coral', d: 'Explora un océano luminoso, nada entre corales y rescata las perlas perdidas.', pw: 'bubble', pn: 'Burbuja', tip: 'Pulsa saltar repetidamente para nadar. Usa Z para lanzar burbujas y apartar medusas.', pc: '#8beaff', seed: 129, sky: ['#063b68', '#087fa5', '#38d4c5'], sun: '#d6ffff', far: ['#176b91', '#0a426d'], mid: ['#0d7990', '#07506e'], near: ['#07506e', '#03334f'], tint: ['#35cce0', .42], nl: true, g: .18, jv: -6.8, fall: 2.8, swim: true, seg: [330, 470], gap: [110, 190], sp: .12, pp: .65, en: ['bat', 'bat', 'w'], fx: ['#a8fff0', .1, -.5, 2.2], dc: ['#ff8ca8', '#ffd166', '#75e6d0'], dk: ['cap', 'arm'] },
+    { n: 'Fosa de las Medusas', d: 'Desciende a una fosa submarina donde medusas eléctricas protegen un antiguo tesoro.', pw: 'bubble', pn: 'Burbuja', tip: 'Nada con pulsaciones de salto y dispara burbujas para mantener alejadas a las medusas.', pc: '#9ee8ff', seed: 141, sky: ['#020d32', '#073b70', '#126b91'], sun: '#7bdfff', far: ['#103d70', '#071d48'], mid: ['#0b3261', '#06183d'], near: ['#071e48', '#020b28'], tint: ['#246ac0', .52], nl: true, g: .16, jv: -6.4, fall: 2.5, swim: true, seg: [300, 430], gap: [140, 220], sp: .08, pp: .55, en: ['bat', 'bat', 'bat'], fx: ['#7feaff', .2, -.8, 2.5], dc: ['#a78bfa', '#fb7185', '#67e8f9'], dk: ['arm', 'cap'] },
+    { n: 'Templo Sumergido', d: 'Encuentra las tres llaves del templo perdido y atraviesa sus ruinas inundadas.', pw: 'chain', pn: 'Rayo azul', tip: 'Usa Z para lanzar rayos y despejar el camino. Nada con saltos cortos para controlar la altura.', pc: '#8deaff', seed: 153, sky: ['#052b46', '#075b78', '#28a4a8'], sun: '#b9fff3', far: ['#15566b', '#0a344e'], mid: ['#0c536b', '#062b45'], near: ['#073b55', '#031b35'], tint: ['#20b9c9', .45], nl: true, g: .2, jv: -6.5, fall: 3, swim: true, wall: .35, wt: 'stone', seg: [360, 490], gap: [120, 190], sp: .12, pp: .45, en: ['bat', 'w', 'bat'], fx: ['#a4fff1', .3, -.6, 2], dc: ['#4dd0e1', '#f0abfc', '#a3e635'], dk: ['tri', 'cap'] },
+    { n: 'Cañón de Cristal', d: 'Cruza un cañón de cristales brillantes que activan trampas al acercarte.', pw: 'light', pn: 'Destello', tip: 'Activa Z para iluminar el camino y eliminar enemigos cercanos.', pc: '#d7c8ff', seed: 165, sky: ['#24134d', '#6846a5', '#d2a8ff'], sun: '#fff0c2', far: ['#7555a8', '#39265f'], mid: ['#65418f', '#30204f'], near: ['#452d70', '#21163d'], tint: ['#bd9aff', .4], nl: true, gh: true, dark: true, st: true, seg: [310, 460], gap: [130, 200], sp: .35, pp: .45, en: ['w', 'bat', 'w'], fx: ['#e4caff', .4, -.4, 2], dc: ['#c4b5fd', '#f0abfc', '#a5f3fc'], dk: ['tri', 'cap'] },
+    { n: 'Selva Perdida', d: 'Busca el santuario escondido entre lianas, ruinas y criaturas guardianas.', pw: 'wind', pn: 'Ráfaga', tip: 'Pulsa Z en el aire para impulsarte y superar los saltos largos.', pc: '#b7f58a', seed: 177, sky: ['#164b37', '#3e9860', '#c4df8a'], sun: '#fff0a8', far: ['#3c8055', '#20543e'], mid: ['#286a45', '#16452f'], near: ['#174b35', '#0a2c20'], tint: ['#79c96b', .38], nl: true, seg: [300, 450], gap: [130, 210], sp: .4, pp: .6, en: ['w', 'bat', 'w'], fx: ['#caff9e', .2, -.2, 1.8], dc: ['#4d9b50', '#8bcf5a', '#c2a66b'], dk: ['cap', 'arm'] },
+    { n: 'Ciudad de Lava', d: 'La ciudad está rodeada de ríos ardientes. Salta entre plataformas y apaga los guardianes.', pw: 'fire', pn: 'Bola de fuego', tip: 'Usa Z para lanzar fuego contra enemigos y obstáculos de madera.', pc: '#ffad55', seed: 189, sky: ['#260909', '#9b3214', '#ff8a32'], sun: '#ffe0a0', far: ['#71301e', '#3a1710'], mid: ['#8a3218', '#4a1a10'], near: ['#4d1d12', '#240c08'], tint: ['#ff6a32', .42], wall: .4, wt: 'wood', seg: [340, 500], gap: [100, 170], sp: .55, pp: .35, en: ['w', 'bat', 'w'], fx: ['#ffbd70', .3, -.7, 1.7], dc: ['#a33b1e', '#e06b2d', '#6e2415'], dk: ['tri', 'cap'] },
+    { n: 'Luna Helada', d: 'Una base lunar congelada guarda el último fragmento de la corona real.', pw: 'ice', pn: 'Rayo de hielo', tip: 'Congela a los enemigos con Z y aprovecha las plataformas para avanzar.', pc: '#b9f1ff', seed: 201, sky: ['#101c43', '#435c91', '#d4eaff'], sun: '#ffffff', far: ['#b6d5ef', '#708eb7'], mid: ['#8eafd2', '#4c6792'], near: ['#637fa8', '#344b73'], tint: ['#b6e8ff', .48], liq: ['#e8fbff', '#9bdcff', '#477eb5', '#1d3c70'], fric: .94, seg: [320, 480], gap: [110, 180], sp: .4, pp: .5, en: ['w', 'bat', 'turret'], fx: ['#e5f7ff', .3, .5, 1.8], dc: ['#dceeff', '#a9c9e8', '#f4fbff'], dk: ['tri', 'cap'] },
+    { n: 'Castillo de las Tormentas', d: 'Enfréntate al guardián final en torres azotadas por viento y relámpagos.', pw: 'chain', pn: 'Rayo en cadena', tip: 'Usa Z para alcanzar a varios enemigos. Observa las señales antes de cada descarga.', pc: '#fff0a0', seed: 213, sky: ['#10182e', '#384d78', '#8799b8'], sun: '#dceaff', far: ['#4d5d7c', '#27334e'], mid: ['#3a4a6c', '#1d2945'], near: ['#283653', '#111b32'], tint: ['#9bb9e8', .38], liq: ['#c5d5f0', '#758db8', '#344d78', '#14233f'], gust: 1.35, strike: true, seg: [330, 490], gap: [100, 170], sp: .45, pp: .5, en: ['w', 'bat', 'turret'], fx: ['#d9e8ff', -1, 8, 1.4], dc: ['#647da8', '#9aaed0', '#35496e'], dk: ['tri', 'arm'] },
+    { n: 'Caverna del Leviatán', d: 'Entra en una caverna submarina, esquiva criaturas gigantes y recupera el corazón del océano.', pw: 'bubble', pn: 'Burbuja protectora', tip: 'Mantén pulsado saltar para nadar hacia arriba. Usa Z para lanzar burbujas y despejar el paso.', pc: '#9beeff', seed: 225, sky: ['#010d25', '#06385c', '#087c91'], sun: '#70e8e0', far: ['#104b69', '#062b49'], mid: ['#0a3d5e', '#041e3c'], near: ['#052d4a', '#011329'], tint: ['#16a9c8', .56], nl: true, g: .14, jv: -6.7, fall: 2.4, swim: true, seg: [310, 450], gap: [130, 210], sp: .08, pp: .6, en: ['bat', 'bat', 'w'], fx: ['#9efff4', .2, -.7, 2.6], dc: ['#67e8f9', '#c084fc', '#fb7185'], dk: ['arm', 'cap'] }
   ];
   let done = [];
   try { done = JSON.parse(localStorage.getItem('mdm_done') || '[]'); } catch (e) {}
@@ -541,6 +557,8 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
     orbs = (mission ? LV.orb : ORB_X).map(x => ({ x, y: GY - 34, t: 0 }));
     bolts = []; shots = [];
     hearts = []; parts = [];
+    pearls = TH && TH.swim ? [520, 1080, 1640, 2220, 2860].map((x, i) => ({ x, y: GY - 100 - (i % 2) * 65, got: false, phase: i * 1.7 })) : [];
+    pearlCount = 0; oxygen = 100; drownTick = 0;
   }
 
   // ---------- art assets (pre-rendered at high resolution) ----------
@@ -777,11 +795,13 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
   // ---------- state ----------
   const keys = { l: false, r: false, j: false, run: false, a: false };
   let state = 'menu', paused = false, player, score = 0, coinCount = 0, lives = 3, cp = 0, bossIntro = false;
+  let oxygen = 100, pearls = [], pearlCount = 0, drownTick = 0;
   let ammo = 0, shieldT = 0, cool = 0, everPower = false, lastEmpty = -999;
   let freed = false, cageUp = 0, camX = 0, t = 0, deadTimer = 0, shake = 0, lastPr = -1, best = 0, ovAction = 'start';
   try { best = +localStorage.getItem('mdm_best') || 0; } catch (e) {}
   const hCoins = el('hCoins'), hLives = el('hLives'), hScore = el('hScore'), hBest = el('hBest'), prog = el('prog');
   const hShield = el('hShield'), hAmmo = el('hAmmo'), hAmmoN = el('hAmmoN'), bA = el('bA');
+  const hOxygen = el('hOxygen'), oxyFill = el('oxyFill'), oxyNum = el('oxyNum'), hTreasure = el('hTreasure'), hTreasureN = el('hTreasureN');
   const screenEl = el('screen'), ovTitle = el('ovTitle'), ovText = el('ovText'), ovBtn = el('ovBtn'), toastEl = el('toast');
   const tPause = el('tPause'), tSound = el('tSound'), tFs = el('tFs'), stageEl = el('stage');
   let toastTimer = null;
@@ -794,6 +814,9 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
     hCoins.textContent = coinCount; hScore.textContent = score; hBest.textContent = best;
     hLives.innerHTML = HEART.repeat(Math.max(0, lives));
     hShield.hidden = shieldT <= 0; hAmmo.hidden = !everPower; hAmmoN.textContent = ammo; bA.classList.toggle('off', ammo <= 0);
+    hOxygen.hidden = !TH || !TH.swim; hTreasure.hidden = !TH || !TH.swim;
+    oxyFill.style.width = oxygen + '%'; oxyFill.style.background = oxygen < 25 ? '#ff6478' : '#55e6ed';
+    oxyNum.textContent = Math.ceil(oxygen) + '%'; hTreasureN.textContent = pearlCount + '/' + pearls.length;
   }
   function saveBest() {
     const nuevo = score > best;
@@ -949,6 +972,7 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
     p.buffer--;
     if (p.buffer > 0 && (p.coyote > 0 || TH.swim)) { p.vy = TH.jv || -11.8; p.onGround = false; p.coyote = 0; p.buffer = 0; sfx.jump(); dust(p.x + p.w / 2, p.y + p.h, 4); }
     if (!keys.j && p.vy < -4) p.vy = -4;
+    if (TH.swim && keys.j) p.vy = Math.max(-7.2, p.vy - 0.18);
     p.vy = Math.min(TH.fall || 13, p.vy + (TH.g || 0.55));
     if (TH.pw === 'jet' && keys.a && ammo > 0) { p.vy = Math.max(-4.6, p.vy - 0.95); if (t % 8 === 0) { ammo--; hud(); } if (t % 3 === 0) burst(p.x + 13, p.y + 38, 1, '#9ab0ff', 1.2); }
     const list = solids.concat(blocks, freed ? [] : [cageWall], rocks, lit > 0 ? ghosts : []);
@@ -1007,6 +1031,21 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
   function updateWorld() {
     const p = player;
     const ts = slow > 0 ? 0.35 : 1; updExtra(p, ts);
+    if (TH.swim) {
+      oxygen = Math.max(0, oxygen - 0.035);
+      const airPockets = [760, 1510, 2380, 3150];
+      if (airPockets.some(x => Math.abs(p.x - x) < 75 && p.y < GY - 20)) oxygen = Math.min(100, oxygen + 0.22);
+      if (oxygen <= 0) {
+        drownTick++;
+        if (drownTick % 120 === 1) { hurt(); toast('¡Te falta oxígeno! Busca una burbuja de aire.'); }
+      } else drownTick = 0;
+      if (t % 12 === 0) hud();
+    }
+    for (const gem of pearls) if (!gem.got && Math.hypot((p.x + p.w/2) - gem.x, (p.y + p.h/2) - gem.y) < 30) {
+      gem.got = true; pearlCount++; score += 250; sfx.coin(); burst(gem.x, gem.y, 14, '#9ff7ff', 2.4);
+      toast('¡Perla secreta! +250 puntos'); hud();
+      if (pearlCount === pearls.length) { score += 1000; if (lives < 5) lives++; toast('¡Tesoro completo! +1000 puntos y una vida extra'); hud(); }
+    }
     if (shieldT > 0) { shieldT--; if (shieldT === 0) { hud(); toast('Se acabó el escudo.'); } }
     for (const c of coinsArr) if (!c.got && Math.abs(c.x - (p.x + p.w / 2)) < 19 && Math.abs(c.y - (p.y + p.h / 2)) < 24) {
       c.got = true; coinCount++; score += 10; sfx.coin(); burst(c.x, c.y, 4, '#fff2a8', 1.6); hud();
@@ -1459,6 +1498,7 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
     if (state === 'play' && p.invuln > 0 && Math.floor(t / 4) % 2) return;
     ctx.save();
     if (p.face === -1) { ctx.translate(p.x + p.w, p.y); ctx.scale(-1, 1); } else ctx.translate(p.x, p.y);
+    ctx.translate(-2, -6); ctx.scale(1.22, 1.22);
     const sp = Math.abs(p.vx), moving = sp > 0.4 && p.onGround, run = sp > 4;
     const ph = moving ? t * (run ? 0.42 : 0.3) : 0, sw = Math.sin(ph);
     const air = !p.onGround, lean = clamp(sp * 1.7, 0, 9), wave = Math.sin(t * 0.3) * 3, up = air ? (p.vy > 0 ? -5 : 3) : 0;
@@ -1528,13 +1568,29 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
     drawBackground();
     ctx.save(); ctx.translate(-camX, 0);
     drawCastle(); drawLava(); drawGround(); drawScenery(); drawSpikes(); drawExtras(); drawFlag(); drawPrincess(); drawBlocks(); drawCoins();
+    for (const gem of pearls) if (!gem.got) {
+      const bob = Math.sin(t * .055 + gem.phase) * 5;
+      ctx.save(); ctx.translate(gem.x, gem.y + bob);
+      ctx.shadowColor = '#75f4ff'; ctx.shadowBlur = 16;
+      ctx.fillStyle = '#c8fbff'; ctx.beginPath(); ctx.arc(0, 0, 10, 0, TAU); ctx.fill();
+      ctx.shadowBlur = 0; ctx.fillStyle = '#53cfe8'; ctx.beginPath(); ctx.arc(-2, -2, 4, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
     drawOrbs(); enemies.forEach(e => { if (e.type === 'turret') drawTurret(e); else drawEnemy(e); if (e.alive && e.fz > 0) { ctx.fillStyle = 'rgba(160,225,255,.6)'; rr(ctx, e.x - 2, e.y - 2, e.w + 4, e.h + 4, 6); ctx.fill(); } }); drawBoss(); drawShots();
-    if (player) drawPlayer();
+    if (player) {
+      ctx.save(); ctx.globalAlpha = .28; ctx.fillStyle = '#071018'; ctx.beginPath();
+      ctx.ellipse(player.x + player.w / 2, GY + 3, 20 + Math.min(12, Math.abs(player.vx) * 1.4), 4.5, 0, 0, TAU); ctx.fill(); ctx.restore();
+      drawPlayer();
+    }
     drawBolts();
     drawHearts(); drawParts();
     ctx.restore();
     ctx.restore();
     drawOverlays();
+    // Capa cinematográfica: bruma de profundidad, luz ambiental y reflejo suave del mundo.
+    const haze = ctx.createLinearGradient(0, 115, 0, H);
+    haze.addColorStop(0, 'rgba(255,245,218,.015)'); haze.addColorStop(.58, 'rgba(255,226,174,.035)'); haze.addColorStop(1, 'rgba(7,15,22,.18)');
+    ctx.fillStyle = haze; ctx.fillRect(0, 0, W, H);
     const v = ctx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * .95);
     v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,18,30,.34)');
     ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
