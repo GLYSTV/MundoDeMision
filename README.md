@@ -23,3 +23,7 @@ En GitHub Actions ejecuta el flujo `Crear APK - Mundo de Misión` con `workflow_
 ## Actualización 3D Comercial (procedural)
 
 Esta edición mejora el renderizador WebGL con sombreado procedural de superficie, variación de materiales, luz especular y de borde, vegetación con movimiento sutil, detalles adicionales del protagonista y partículas ambientales animadas. Se mantienen el motor de juego 2D, sus misiones, colisiones, controles y guardado. Los modelos siguen siendo geometría procedural de bajo/medio poligonaje; no se incluyen modelos externos de alta resolución ni se afirma una conversión completa a un motor 3D comercial.
+
+
+## Corrección visual
+Esta versión desactiva el renderizador WebGL provisional que reemplazaba el arte del juego y vuelve a mostrar el renderizador original de las misiones. También incorpora un rediseño de interfaz con paleta de aventura, HUD, botones táctiles y pantallas más consistentes. No se modificaron el motor de juego, las 20 misiones, controles, físicas, colisiones ni guardado. Esta corrección prioriza una presentación coherente frente al 3D geométrico anterior; no debe confundirse con una conversión a modelos 3D profesionales.
