@@ -1,8 +1,12 @@
-
 name: Unzip Mundo de Mision
 
 on:
   workflow_dispatch:
+    inputs:
+      zip_name:
+        description: 'Nombre exacto del ZIP subido al repositorio'
+        required: true
+        default: 'MUNDO_DE_MISION.zip'
 
 permissions:
   contents: write
@@ -17,7 +21,7 @@ jobs:
 
       - name: Descomprimir proyecto
         run: |
-          ZIP_FILE="MUNDO_DE_MISION.zip"
+          ZIP_FILE="${{ github.event.inputs.zip_name }}"
 
           if [ ! -f "$ZIP_FILE" ]; then
             echo "ERROR: No se encontró $ZIP_FILE"
@@ -59,7 +63,7 @@ jobs:
           git add -A
 
           # No intentar subir el workflow de compilación
-          git reset -- .github/workflows/build-apk.yml
+          git reset -- .github/workflows
 
           if git diff --cached --quiet; then
             echo "No hay cambios para guardar."
