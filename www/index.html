@@ -171,6 +171,19 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
 .screen.cover p { text-shadow: 0 2px 4px rgba(0,0,0,.6); font-weight: 600; }
 .screen.cover .mlist { max-width: 22em; }
 @media (pointer: coarse) and (orientation: landscape) { .screen.cover { padding: 0 12px; gap: 12px; } .screen.cover .art { height: 92%; } .screen.cover h2 { font-size: clamp(16px, 7vh, 30px); -webkit-text-stroke: 3px var(--ink); } }
+
+/* Móvil horizontal: portada compacta, sin botones táctiles encima del menú */
+.stage.ov .pad { visibility: hidden; pointer-events: none; }
+@media (pointer: coarse) and (orientation: landscape) {
+  .screen.cover { padding: 44px 14px 8px; gap: 14px; align-items: stretch; }
+  .screen.cover .art { height: 100%; align-self: center; }
+  .screen.cover .info { gap: 6px; }
+  .screen.cover h2 { font-size: clamp(15px, 6vh, 24px); }
+  .screen.cover p { font-size: clamp(10px, 3.4vh, 13px); line-height: 1.25; }
+  .screen.cover .go { font-size: clamp(14px, 5vh, 20px); padding: 8px 34px; }
+  .screen.cover .chip { width: 24px; height: 24px; font-size: 11px; }
+  .screen.cover .mlist { gap: 4px; max-width: 20em; }
+}
 </style>
 
 </head><body><div class="wrap">
@@ -1743,6 +1756,7 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
   }
 
   // ---------- boot ----------
+  new MutationObserver(() => el('stage').classList.toggle('ov', !screenEl.hidden)).observe(screenEl, { attributes: true, attributeFilter: ['hidden'] }); el('stage').classList.toggle('ov', !screenEl.hidden);
   buildAssets(); loadLevel(0); buildEntities(); spawnPlayer(); camX = 0; hud(); menuScreen();
   let last = performance.now(), acc = 0;
   function frame(now) {
