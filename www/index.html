@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mundo de Misión — Aventura 3D</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mundo de Misión</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Rajdhani:wght@500;600;700&display=swap">
 <style>
@@ -36,7 +36,7 @@ h1, .screen h2 { font-family: 'Cinzel', Georgia, serif; font-weight: 700; letter
   background: linear-gradient(180deg, #ffe39a 0%, #f2b43a 55%, #b9791a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 h1 { font-size: clamp(22px, 4.6vw, 34px); }
 .sub { font-size: 15px; color: var(--muted); margin: 0; }
-.hud { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: clamp(14px, 3.2vw, 17px); font-weight: 600; letter-spacing: .03em; background: linear-gradient(135deg,rgba(24,39,49,.88),rgba(5,13,20,.82)); border: 1px solid rgba(255,224,164,.24); padding: 8px 12px; border-radius: 14px; box-shadow: inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.hud { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: clamp(14px, 3.2vw, 17px); font-weight: 600; letter-spacing: .03em; background: var(--panel); border: 1px solid var(--line); padding: 8px 12px; border-radius: 14px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .hud b { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
 .lbl { color: var(--muted); text-transform: uppercase; font-size: .78em; letter-spacing: .1em; margin-right: 6px; }
 .it { display: inline-flex; align-items: center; gap: 6px; }
@@ -51,8 +51,8 @@ h1 { font-size: clamp(22px, 4.6vw, 34px); }
 #prog { height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #2fd4b8, #9be564 60%, #f2b43a); }
 .stage { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .view { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-.cwrap { position: relative; min-width: 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,226,164,.32); box-shadow: 0 18px 48px rgba(0,0,0,.62), 0 0 24px rgba(242,180,58,.10), inset 0 1px 0 rgba(255,255,255,.22); background:#101b24; }
-canvas { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 10; background: #7fc4ee; touch-action: none; filter: saturate(1.16) contrast(1.08); }
+.cwrap { position: relative; min-width: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 14px 40px rgba(0, 0, 0, .5); }
+canvas { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 10; background: #7fc4ee; touch-action: none; }
 .screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 16px; background: radial-gradient(ellipse at center, rgba(8, 18, 24, .78), rgba(5, 10, 14, .9)); overflow: auto; backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 .screen h2 { font-size: clamp(26px, 6vw, 52px); }
 .screen p { margin: 0; font-size: clamp(15px, 2.6vw, 20px); line-height: 1.5; color: var(--fg); max-width: 34em; white-space: pre-line; }
@@ -191,6 +191,7 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
   <button class="go" id="bFsLand" type="button">Forzar pantalla horizontal</button>
 </div>
 
+<script src="./renderer3d.js"></script>
 <script>
 (() => {
   const cv = document.getElementById('game');
@@ -1498,7 +1499,6 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
     if (state === 'play' && p.invuln > 0 && Math.floor(t / 4) % 2) return;
     ctx.save();
     if (p.face === -1) { ctx.translate(p.x + p.w, p.y); ctx.scale(-1, 1); } else ctx.translate(p.x, p.y);
-    ctx.translate(-2, -6); ctx.scale(1.22, 1.22);
     const sp = Math.abs(p.vx), moving = sp > 0.4 && p.onGround, run = sp > 4;
     const ph = moving ? t * (run ? 0.42 : 0.3) : 0, sw = Math.sin(ph);
     const air = !p.onGround, lean = clamp(sp * 1.7, 0, 9), wave = Math.sin(t * 0.3) * 3, up = air ? (p.vy > 0 ? -5 : 3) : 0;
@@ -1577,20 +1577,12 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
       ctx.restore();
     }
     drawOrbs(); enemies.forEach(e => { if (e.type === 'turret') drawTurret(e); else drawEnemy(e); if (e.alive && e.fz > 0) { ctx.fillStyle = 'rgba(160,225,255,.6)'; rr(ctx, e.x - 2, e.y - 2, e.w + 4, e.h + 4, 6); ctx.fill(); } }); drawBoss(); drawShots();
-    if (player) {
-      ctx.save(); ctx.globalAlpha = .28; ctx.fillStyle = '#071018'; ctx.beginPath();
-      ctx.ellipse(player.x + player.w / 2, GY + 3, 20 + Math.min(12, Math.abs(player.vx) * 1.4), 4.5, 0, 0, TAU); ctx.fill(); ctx.restore();
-      drawPlayer();
-    }
+    if (player) drawPlayer();
     drawBolts();
     drawHearts(); drawParts();
     ctx.restore();
     ctx.restore();
     drawOverlays();
-    // Capa cinematográfica: bruma de profundidad, luz ambiental y reflejo suave del mundo.
-    const haze = ctx.createLinearGradient(0, 115, 0, H);
-    haze.addColorStop(0, 'rgba(255,245,218,.015)'); haze.addColorStop(.58, 'rgba(255,226,174,.035)'); haze.addColorStop(1, 'rgba(7,15,22,.18)');
-    ctx.fillStyle = haze; ctx.fillRect(0, 0, W, H);
     const v = ctx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * .95);
     v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(10,18,30,.34)');
     ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
@@ -1603,6 +1595,18 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
     acc += Math.min(100, now - last); last = now;
     while (acc >= 16.667) { update(); acc -= 16.667; }
     draw();
+    if (window.MDM3DRender) {
+      window.MDM3DRender({
+        player, camX, tick: t, mission, sky: (TH && TH.sky) || ['#3f9fe0','#8fd0f2','#fbe9c4'],
+        ground: groundSegs.map(g => ({x:g[0], w:g[1]-g[0]})), platforms: platDefs,
+        blocks, spikes, scenery, coins: coinsArr || [], orbs: orbs || [],
+        enemies: enemies || [], boss, bolts: bolts || [],
+        groundColor: mission===1 ? '#81502e' : mission===2 ? '#cceaff' : (TH && TH.dc && TH.dc[2]) || '#61724b',
+        platformColor: (TH && TH.dc && TH.dc[1]) || '#8a7652',
+        trim: (TH && TH.pc) || '#d8b66b', decor: (TH && TH.dc && TH.dc[0]) || '#397c4b',
+        liquid: TH && TH.liq ? TH.liq[1] : null
+      });
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

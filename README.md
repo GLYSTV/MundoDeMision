@@ -1,26 +1,25 @@
-# MUNDO DE MISIÓN — APK Android y TV Box
+# Mundo de Misión — edición WebGL 3D mejorada
 
-Este repositorio convierte el juego HTML en una aplicación Android usando Capacitor.
-El juego se incluye localmente en `www/index.html`; no necesita alojar el HTML en una web para ejecutarse.
+Esta edición incorpora un renderizador WebGL 3D procedural de mayor detalle, sin dependencias externas. El motor original del juego continúa siendo responsable de la física, colisiones, controles, misiones, enemigos, monedas, poderes y progreso guardado.
 
-## Crear la APK desde GitHub
+## Cambios visuales
+- Modelos 3D procedurales más suaves y detallados para el protagonista, enemigos, objetos y decoración.
+- Protagonista con sudadera roja, mochila, extremidades articuladas, rostro y animación de carrera.
+- Iluminación difusa, brillo especular moderado y niebla atmosférica.
+- Cámara en perspectiva, montañas, nubes, sol y planos de profundidad.
+- Árboles, rocas, flores, plataformas, monedas y efectos ambientales con volumen.
+- Mejor adaptación de los tipos reales de decoración del motor original.
 
-1. Crea un repositorio nuevo en GitHub, por ejemplo `mundo-de-mision`.
-2. Sube **todo el contenido** de esta carpeta a la raíz del repositorio (incluida la carpeta `.github`).
-3. En GitHub abre la pestaña **Actions**.
-4. Selecciona **Crear APK - Mundo de Misión** y pulsa **Run workflow**, o espera a que compile después de subir a `main`.
-5. Cuando termine en verde, abre la ejecución y baja a **Artifacts**.
-6. Descarga `MUNDO-DE-MISION-APK`; dentro encontrarás `app-debug.apk`.
-7. Copia la APK al teléfono o TV Box e instálala. Puede ser necesario autorizar la instalación desde esa fuente.
+## Compatibilidad y límites
+- No modifica las 20 misiones ni la lógica de juego original.
+- No requiere conexión para descargar bibliotecas durante la ejecución.
+- Si WebGL no está disponible o se pierde el contexto gráfico, se muestra el Canvas 2D original.
+- Los modelos son geometría procedural low-poly suavizada; no son todavía modelos artísticos externos de alta fidelidad ni una producción equivalente a un juego AAA.
 
-## Controles
+## Compilar APK
+En GitHub Actions ejecuta el flujo `Crear APK - Mundo de Misión` con `workflow_dispatch`, o sube los cambios a la rama `main`.
 
-- En teléfono: controles táctiles grandes; jugar en horizontal.
-- En TV Box: usa las flechas del control remoto, Enter/OK, Espacio y teclas compatibles.
-- El juego y sus recursos principales van dentro de la APK.
 
-## Importante
+## Actualización 3D Comercial (procedural)
 
-- Esta plantilla genera una APK de depuración (`app-debug.apk`) para pruebas e instalación directa.
-- Para publicar en Google Play o distribuir actualizaciones firmadas, se debe crear y proteger una clave de firma y generar una versión release.
-- El identificador Android inicial es `com.mundodemision.juego`. No lo cambies después de distribuir la primera versión.
+Esta edición mejora el renderizador WebGL con sombreado procedural de superficie, variación de materiales, luz especular y de borde, vegetación con movimiento sutil, detalles adicionales del protagonista y partículas ambientales animadas. Se mantienen el motor de juego 2D, sus misiones, colisiones, controles y guardado. Los modelos siguen siendo geometría procedural de bajo/medio poligonaje; no se incluyen modelos externos de alta resolución ni se afirma una conversión completa a un motor 3D comercial.
