@@ -127,82 +127,6 @@ kbd { display: inline-block; font-family: inherit; font-weight: 700; font-size: 
 .oxyTrack i { display:block; width:100%; height:100%; background:#55e6ed; transition:width .12s linear; }
 .treasure { color:#b9f4ff; }
 @media (max-width:520px) { .oxygen { min-width:84px; gap:3px; } .oxyTrack { width:32px; } }
-
-/* Rediseño visual premium: fantasía aventurera, limpio y legible en móvil/TV. */
-:root {
-  --bg:#07111f; --panel:rgba(13,27,45,.94); --panel-solid:#0d1b2d;
-  --line:rgba(147,190,226,.22); --fg:#f3f7ff; --muted:#a8bdd2;
-  --accent:#ffc45c; --teal:#48dfc2;
-}
-body {
-  background: radial-gradient(ellipse at 50% -15%, #24466b 0%, #10243b 38%, #07111f 78%);
-  color:var(--fg); font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
-  padding-top:18px;
-}
-.wrap { max-width:1100px; gap:14px; }
-.top { align-items:center; gap:8px 18px; padding:2px 4px 5px; }
-h1,.screen h2 {
-  background:linear-gradient(180deg,#fff1c7 0%,#ffc45c 48%,#d88a32 100%);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-  text-shadow:0 5px 22px rgba(255,174,62,.12); letter-spacing:.025em;
-}
-h1 { font-size:clamp(25px,5vw,39px); }
-.sub { color:#b9cce0; font-size:15px; letter-spacing:.015em; }
-.hud {
-  background:linear-gradient(110deg,rgba(15,35,57,.97),rgba(10,24,41,.94));
-  border:1px solid rgba(150,196,235,.25); border-radius:13px;
-  box-shadow:0 8px 24px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.05);
-  padding:9px 14px; gap:7px 19px;
-}
-.hud b { color:#ffd27c; }
-.lbl { color:#a9bfd4; }
-.tool { border-radius:10px; background:rgba(119,166,208,.13); border-color:rgba(169,207,239,.24); }
-.tool:active { transform:scale(.94); background:rgba(255,196,92,.22); }
-.bar { color:#b5c9dd; font-size:11px; }
-.track { height:9px; background:rgba(155,190,220,.16); border:1px solid rgba(180,215,240,.1); }
-#prog { background:linear-gradient(90deg,#36d7bd,#8ee8a6 58%,#ffd06d); box-shadow:0 0 12px rgba(72,223,194,.35); }
-.cwrap {
-  border-radius:17px; border:1px solid rgba(160,205,240,.32);
-  box-shadow:0 18px 48px rgba(0,0,0,.42),0 0 0 4px rgba(102,160,211,.055);
-  background:#17314a;
-}
-canvas { background:#78bce8; }
-.screen {
-  background:radial-gradient(ellipse at 50% 35%,rgba(18,43,66,.76),rgba(5,13,25,.91));
-  backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
-}
-.screen h2 { filter:drop-shadow(0 4px 12px rgba(0,0,0,.4)); }
-.screen p { color:#e5effa; text-shadow:0 2px 8px rgba(0,0,0,.4); }
-.go {
-  background:linear-gradient(180deg,#ffe09a 0%,#ffc45c 52%,#e99a35 100%);
-  color:#38230a; border-radius:13px; padding:12px 32px;
-  box-shadow:0 8px 24px rgba(239,166,62,.28),inset 0 1px rgba(255,255,255,.75);
-  letter-spacing:.09em;
-}
-.go:active { transform:translateY(2px) scale(.985); }
-.pad { gap:16px; padding:0 8px 4px; }
-.dirs,.acts { gap:12px; }
-.pb {
-  border-radius:24px; border:1px solid rgba(225,240,255,.34);
-  background:linear-gradient(145deg,rgba(48,78,108,.92),rgba(13,31,52,.92));
-  box-shadow:0 8px 22px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.2);
-  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-}
-.pb.run { background:linear-gradient(145deg,#2caa9d,#126d72); }
-.pb.jump { background:linear-gradient(145deg,#ffc96b,#c87925); color:#fffaf0; }
-.pb.atk { background:linear-gradient(145deg,#9671d9,#543a9b); }
-.pb span { font-size:10px; letter-spacing:.1em; }
-.pb.on { transform:scale(.94); filter:brightness(1.18); }
-.keys { background:rgba(13,27,45,.82); border:1px solid rgba(147,190,226,.18); color:#b4c8dc; border-radius:12px; }
-kbd { background:rgba(121,166,208,.14); border-color:rgba(165,203,236,.2); }
-.toast { background:rgba(8,22,38,.92); border-color:rgba(255,205,119,.42); box-shadow:0 8px 24px rgba(0,0,0,.25); }
-.mlist { gap:8px; }
-.chip { border-radius:10px; background:rgba(148,188,224,.14); border-color:rgba(185,215,240,.2); }
-.chip.sel { background:linear-gradient(180deg,#ffe09a,#f0ad49); color:#38230a; border-color:#fff0ce; }
-@media (pointer:coarse) and (orientation:landscape) {
-  .pb { border-radius:22px; }
-  .view > .hud { background:rgba(8,22,38,.78); border:1px solid rgba(180,215,240,.17); }
-}
 </style>
 
 </head><body><div class="wrap">
@@ -267,7 +191,7 @@ kbd { background:rgba(121,166,208,.14); border-color:rgba(165,203,236,.2); }
   <button class="go" id="bFsLand" type="button">Forzar pantalla horizontal</button>
 </div>
 
-<!-- Se usa el renderizador original del juego: conserva el arte 2D diseñado para las misiones. -->
+<script src="./renderer3d.js"></script>
 <script>
 (() => {
   const cv = document.getElementById('game');
@@ -351,6 +275,7 @@ kbd { background:rgba(121,166,208,.14); border-color:rgba(165,203,236,.2); }
   platDefs.forEach(p => solids.push({ x: p[0], y: p[1], w: p[2], h: 18 }));
   const cageWall = { x: 3540, y: GY - 110, w: 8, h: 110 };
   let CHECK_X = 1870; const CHECK2_X = 2665, ARENA_X = 2800, PW = 26, PHT = 38, MAXAMMO = 20, ORB_X = [2760, 3000, 3250, 3420];
+  const heroSprite = new Image(); heroSprite.src = 'hero-sprites.png';
 
   let scenery = [];
   (function () {
@@ -1570,7 +1495,7 @@ kbd { background:rgba(121,166,208,.14); border-color:rgba(165,203,236,.2); }
     }
   }
 
-  function drawPlayer() {
+  function drawPlayerFallback() {
     const p = player;
     if (state === 'play' && p.invuln > 0 && Math.floor(t / 4) % 2) return;
     ctx.save();
@@ -1615,6 +1540,29 @@ kbd { background:rgba(121,166,208,.14); border-color:rgba(165,203,236,.2); }
       ctx.beginPath(); ctx.arc(13, 19, 29 * pu, 0, TAU); ctx.fill();
       ctx.strokeStyle = 'rgba(220,248,255,.85)'; ctx.lineWidth = 1.4; ctx.stroke();
       ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(13, 19, 24 * pu, Math.PI * 1.15, Math.PI * 1.55); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawPlayer() {
+    const p = player;
+    if (state === 'play' && p.invuln > 0 && Math.floor(t / 4) % 2) return;
+    if (!heroSprite.complete || !heroSprite.naturalWidth) { drawPlayerFallback(); return; }
+    const moving = Math.abs(p.vx) > 0.4 && p.onGround;
+    let frame = !p.onGround ? 5 : moving ? 2 + (Math.floor(t / 7) % 2) : 0;
+    if (cool > 9) frame = 6;
+    if (p.face === -1) {
+      ctx.save(); ctx.translate(p.x + p.w, p.y); ctx.scale(-1, 1);
+    } else { ctx.save(); ctx.translate(p.x, p.y); }
+    const sx = (frame % 4) * 384, sy = Math.floor(frame / 4) * 512;
+    // Mantener la caja física original; el arte se dibuja más grande y anclado a los pies.
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(heroSprite, sx, sy, 384, 512, -17, -39, 60, 78);
+    if (shieldT > 0 && (shieldT > 240 || Math.floor(t / 5) % 2)) {
+      const pu = 1 + Math.sin(t * .12) * .04;
+      ctx.fillStyle = rg(ctx, 13, 19, 8, 29 * pu, [[0, 'rgba(120,210,255,.04)'], [.8, 'rgba(120,210,255,.2)'], [1, 'rgba(190,240,255,.55)']]);
+      ctx.beginPath(); ctx.arc(13, 19, 29 * pu, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(220,248,255,.85)'; ctx.lineWidth = 1.4; ctx.stroke();
     }
     ctx.restore();
   }
