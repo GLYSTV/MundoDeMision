@@ -164,16 +164,7 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
 .screen .info { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; position: relative; z-index: 1; min-width: 0; }
 .screen .art { display: none; }
 .screen.cover { flex-direction: row; justify-content: center; align-items: center; gap: clamp(8px, 2.5vw, 28px); padding: 0 clamp(8px, 2vw, 24px); overflow: hidden; background: #0b2a5a; }
-.screen.cover::before { content: ''; position: absolute; inset: -30px; background: url(title-art.webp) center / cover; filter: blur(24px) saturate(1.3) brightness(.34); transform: scale(1.08); }
-/* Portada de aventura cinematográfica: selva misteriosa, reliquia y mapa de expedición. */
-.screen.cover { background: linear-gradient(115deg, rgba(3,20,15,.90), rgba(5,31,35,.62) 48%, rgba(19,25,12,.88)); }
-.screen.cover::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, transparent 18%, rgba(0,0,0,.48) 100%), linear-gradient(0deg, rgba(7,22,13,.5), transparent 40%, rgba(7,22,13,.24)); }
-.screen.cover .art { border: 3px solid rgba(230,190,105,.85); box-shadow: 0 0 0 5px rgba(13,35,27,.75), 0 14px 42px rgba(0,0,0,.72), 0 0 28px rgba(220,170,75,.25); }
-.screen.cover h2 { color: #ffe19a; background: none; -webkit-text-stroke: 2px #18251b; text-shadow: 0 3px 0 #17251b, 0 7px 18px rgba(0,0,0,.8); }
-.screen.cover p { color: #f5edcf; text-shadow: 0 2px 5px #07130d; }
-.screen.cover .go { background: linear-gradient(180deg,#f8d77d,#b77b28); color: #1e2417; border-color: #49351b; box-shadow: 0 5px 0 #352817,0 10px 24px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.55); }
-.screen.cover .chip { background: linear-gradient(180deg,#315d48,#183b31); border-color: #b69a5c; box-shadow: 0 2px 0 #10251d; }
-.screen.cover .chip.sel { background: linear-gradient(180deg,#f4d477,#b77b28); color:#2a2111; }
+.screen.cover::before { content: ''; position: absolute; inset: -30px; background: url(title-art.webp) center / cover; filter: blur(24px) saturate(1.3) brightness(.5); }
 .screen.cover .art { display: block; position: relative; z-index: 1; height: 94%; width: auto; aspect-ratio: 1; border-radius: 8%; box-shadow: 0 10px 30px rgba(0,0,0,.5); flex: none; }
 .screen.cover .info { flex: 1 1 0; }
 .screen.cover h2 { font-size: clamp(20px, 4vw, 38px); -webkit-text-stroke: 4px var(--ink); }
@@ -192,6 +183,55 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
   .screen.cover .go { font-size: clamp(14px, 5vh, 20px); padding: 8px 34px; }
   .screen.cover .chip { width: 24px; height: 24px; font-size: 11px; }
   .screen.cover .mlist { gap: 4px; max-width: 20em; }
+}
+
+/* ===== Portada Expedición: aventura cinematográfica ===== */
+.screen.cover {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 115%, rgba(224,145,43,.30), transparent 48%),
+    linear-gradient(115deg, rgba(3,18,20,.94), rgba(7,35,34,.78) 48%, rgba(9,22,35,.92));
+  border: 1px solid rgba(224,190,112,.35);
+}
+.screen.cover::before {
+  background:
+    linear-gradient(90deg, rgba(2,13,17,.78), rgba(4,22,24,.42) 52%, rgba(2,12,18,.82)),
+    url(title-art.webp) center / cover;
+  filter: blur(18px) saturate(.82) brightness(.48);
+  transform: scale(1.08);
+}
+.screen.cover::after {
+  content: 'EXPEDICIÓN • MISTERIOS • TESOROS';
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 2; color: #f4d69a; font: 700 clamp(9px, 1.6vw, 13px) 'Rajdhani', sans-serif;
+  letter-spacing: .24em; text-shadow: 0 2px 8px #000; white-space: nowrap;
+}
+.screen.cover .art {
+  border: 2px solid rgba(236,196,115,.8);
+  border-radius: 18px;
+  box-shadow: 0 0 0 5px rgba(8,24,25,.65), 0 16px 42px rgba(0,0,0,.65);
+}
+.screen.cover h2 {
+  color: #f5d58d; background: none; -webkit-text-stroke: 0;
+  font: 700 clamp(23px, 4.2vw, 43px) Georgia, serif;
+  letter-spacing: .055em; text-transform: uppercase;
+  text-shadow: 0 3px 0 #3c2815, 0 8px 22px rgba(0,0,0,.9);
+}
+.screen.cover p {
+  color: #f2ead8; max-width: 31em; font-family: Georgia, serif;
+  text-shadow: 0 2px 7px rgba(0,0,0,.95); line-height: 1.42;
+}
+.screen.cover .go {
+  color: #24180b; background: linear-gradient(180deg,#ffe7a5,#b8792e);
+  border: 2px solid #f5d99d; box-shadow: 0 4px 0 #573719, 0 10px 25px rgba(0,0,0,.55);
+  font-family: Georgia,serif; letter-spacing: .12em;
+}
+.screen.cover .chip { background: linear-gradient(180deg,#355c50,#172e2b); border: 1px solid #c9a76a; color:#f8e7c3; box-shadow: 0 2px 5px #0008; }
+.screen.cover .chip.sel { background: linear-gradient(180deg,#f5d58d,#a86d2d); color:#20170e; border-color:#fff0c5; }
+@media (pointer: coarse) and (orientation: landscape) {
+  .screen.cover::after { top: 8px; font-size: 9px; }
+  .screen.cover h2 { font-size: clamp(16px, 6vh, 28px); }
+  .screen.cover p { font-size: clamp(10px, 3.3vh, 13px); }
 }
 
 @media (pointer: coarse) and (orientation: landscape) {
@@ -651,9 +691,7 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
     if (mission) enemies = LV.en.map(e => e.t === 'bat' ? bat(e.x, e.y, e.a, e.b, e.p) : e.t === 'turret' ? ({ type: 'turret', x: e.x, y: e.y, w: 28, h: 28, alive: true, squash: 0, dir: 1, cd: 50 }) : mk(e.x, GY, e.a, e.b));
     const guard = (x, minX, maxX) => ({ type: 'guard', x, y: GY - 40, w: 30, h: 40, minX, maxX, dir: -1, alive: true, squash: 0, speed: 0.9, hp: 2, flash: 0 });
     enemies.push(guard(3020, 2900, 3180), guard(3180, 3080, 3330), guard(3330, 3220, 3470));
-    const bossNames = ['El Guardián de la Selva', 'La Reina de las Cenizas', 'El Coloso Glacial', 'El Señor de las Nubes', 'El Escorpión del Desierto', 'El Leviatán Abisal', 'La Sombra del Bosque', 'El Titán de Engranajes', 'El Centinela Estelar', 'El Dragón de la Tormenta', 'El Guardián de Cristal', 'La Bestia de Lava', 'El Rey de Hielo', 'El Señor del Abismo', 'El Coloso de la Jungla', 'La Fiera Ígnea', 'El Vigía Lunar', 'El Dragón del Trueno', 'El Leviatán Oscuro', 'El Rey Sombra'];
-    const bossHp = 8 + Math.min(8, Math.floor(mission * 0.55));
-    boss = { x: 3430, y: GY - 60, w: 62, h: 60, vy: 0, dir: -1, hp: bossHp, maxHp: bossHp, name: bossNames[mission] || 'Guardián de la misión', alive: true, awake: false, flash: 0, timer: 0, minX: 3300, maxX: 3532, phase: 1 };
+    boss = { x: 3430, y: GY - 60, w: 62, h: 60, vy: 0, dir: -1, hp: 8, maxHp: 8, alive: true, awake: false, flash: 0, timer: 0, minX: 3300, maxX: 3532 };
     orbs = (mission ? LV.orb : ORB_X).map(x => ({ x, y: GY - 34, t: 0 }));
     bolts = []; shots = [];
     hearts = []; parts = [];
@@ -928,7 +966,8 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
     ovTitle.textContent = title; ovText.textContent = text; ovBtn.textContent = btn; ovAction = action || 'start'; screenEl.hidden = false; screenEl.classList.toggle('cover', ovAction === 'start' && state === 'menu'); mlist.hidden = ovAction === 'resume'; drawChips();
   }
   function menuScreen() {
-    showScreen('Expedición ' + (mission + 1) + ': ' + TH.n, 'El mapa antiguo te ha elegido. Cruza tierras perdidas, reúne tesoros y prepárate: cada expedición termina con una batalla contra su propio guardián.\nPoder: ' + TH.pn + '. ' + TH.tip, 'Comenzar aventura', 'start');
+    const intro = 'EXPEDICIÓN ' + String(mission + 1).padStart(2, '0') + ' / 20\n' + TH.d + '\n\nReliquia disponible: ' + TH.pn + '. ' + TH.tip + '\n\nAl final de esta misión te espera un guardián. Derrota al jefe para rescatar a la princesa.';
+    showScreen(mission === 0 ? 'Mundo de Misión' : TH.n, intro, 'Iniciar expedición', 'start');
   }
 
   function spawnPlayer() {
@@ -1120,7 +1159,7 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
     const b = boss;
     b.alive = false; freed = true; score += 1000; shake = 14; sfx.win(); shots = [];
     burst(b.x + b.w / 2, b.y + b.h / 2, 34, '#ffd65a', 4); hud();
-    toast('¡' + (b.name || 'Jefe') + ' derrotado! ¡La misión está casi cumplida!', 3600);
+    toast('¡La jaula se abrió! Corre hacia la princesa.', 3600);
   }
   function killEnemy(e) {
     e.alive = false; e.squash = e.type === 'bat' ? 0 : 25;
@@ -1159,7 +1198,7 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
     }
     if (cp < 1 && p.x > CHECK_X) { cp = 1; sfx.check(); toast('Punto de control'); }
     if (cp < 2 && p.x > CHECK2_X) { cp = 2; sfx.check(); toast('Punto de control'); }
-    if (!bossIntro && p.x > ARENA_X) { bossIntro = true; toast('¡JEFE FINAL: ' + (boss.name || 'Guardián') + '! Prepárate para la batalla.', 4200); }
+    if (!bossIntro && p.x > ARENA_X) { bossIntro = true; toast('¡La guardia del castillo! Lanza tu poder con Z o el botón Poder.', 3800); }
     for (const sb of spikeBoxes) if (hit(p, sb) && p.invuln <= 0) hurt();
 
     for (const e of enemies) {
@@ -1220,7 +1259,7 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
         else {
           boss.hp--; boss.flash = 8; sfx.boss(); shake = 5;
           if (boss.hp <= 0) defeatBoss();
-          else if (boss.hp === Math.ceil(boss.maxHp / 2)) { boss.phase = 2; toast('¡' + (boss.name || 'El jefe') + ' entra en su segunda fase! ¡Ahora es más peligroso!'); shake = 10; }
+          else if (boss.hp === 4) toast('¡El Rey Sombra se enfurece!');
         }
       }
     }
@@ -1228,17 +1267,17 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
 
     if (boss.alive && !boss.awake && !enemies.some(e => e.type === 'guard' && e.alive)) {
       boss.awake = true; boss.minX = 3100; shake = 8; sfx.boss();
-      toast('¡' + (boss.name || 'El jefe') + ' ha despertado! ¡Comienza la batalla final!', 4200);
+      toast('¡El Rey Sombra despierta! Derríbalo con tu poder.', 3800);
     }
     if (boss.alive) {
       const b = boss;
       b.timer++; if (b.flash > 0) b.flash--;
       if (b.awake) {
-        const sp = 1.1 + mission * 0.035 + (b.maxHp - b.hp) * 0.12 + (b.phase === 2 ? .65 : 0);
+        const sp = 1.1 + (b.maxHp - b.hp) * 0.12;
         b.x += b.dir * sp;
         if (b.x < b.minX) { b.x = b.minX; b.dir = 1; }
         if (b.x + b.w > b.maxX) { b.x = b.maxX - b.w; b.dir = -1; }
-        if (b.timer % (b.phase === 2 ? 62 : (b.hp > b.maxHp / 2 ? 130 : 85)) === 0) {
+        if (b.timer % (b.hp > 4 ? 130 : 85) === 0) {
           const dx = (p.x + p.w / 2) < (b.x + b.w / 2) ? -1 : 1;
           shots.push({ x: b.x + b.w / 2 - 7, y: b.y + 24, w: 14, h: 14, vx: dx * 3.4, life: 220 });
           sfx.boss();
@@ -1247,7 +1286,7 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
       b.vy += 0.5; b.y += b.vy;
       if (b.y >= GY - b.h) { b.y = GY - b.h; b.vy = 0; if (b.awake && b.timer % 120 === 0) b.vy = -10; }
       if (state === 'play' && hit(p, b)) {
-        if (stomped(p, b)) { p.vy = -10; sfx.clink(); if (b.awake && b.flash <= 0) { b.hp--; b.flash = 14; shake = 5; sfx.boss(); if (b.hp <= 0) defeatBoss(); else if (b.hp === Math.ceil(b.maxHp / 2)) { b.phase = 2; toast('¡' + (b.name || 'El jefe') + ' desata su poder máximo!'); } } }
+        if (stomped(p, b)) { p.vy = -10; sfx.clink(); if (TH.st && b.awake && b.flash <= 0) { b.hp--; b.flash = 14; shake = 5; sfx.boss(); if (b.hp <= 0) defeatBoss(); } }
         else if (p.invuln <= 0) hurt();
       }
     }
@@ -1729,13 +1768,12 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
     const aw = b.awake, fl = b.flash > 0;
     ctx.save(); ctx.translate(b.x, b.y); ctx.scale(b.w / 56, b.h / 52);
     const st = aw ? Math.floor(t / 8) % 2 : 0;
-    const bossHue = (mission * 43 + 268) % 360; const bossMain = 'hsl(' + bossHue + ',58%,42%)'; const bossDark = 'hsl(' + bossHue + ',62%,22%)';
-    ctx.fillStyle = bossDark; rr(ctx, 8 + st * 2, 40, 16, 12, 5); ctx.fill(); outline(3); rr(ctx, 32 - st * 2, 40, 16, 12, 5); ctx.fill(); outline(3);
-    ctx.fillStyle = lg(ctx, 0, 12, 0, 46, fl ? [[0, '#ffffff'], [1, '#d8d4e8']] : [[0, bossMain], [1, bossDark]]); rr(ctx, 2, 14, 52, 32, 10); ctx.fill(); outline(3);
+    ctx.fillStyle = '#3a2a66'; rr(ctx, 8 + st * 2, 40, 16, 12, 5); ctx.fill(); outline(3); rr(ctx, 32 - st * 2, 40, 16, 12, 5); ctx.fill(); outline(3);
+    ctx.fillStyle = lg(ctx, 0, 12, 0, 46, fl ? [[0, '#ffffff'], [1, '#d8d4e8']] : [[0, '#8a5cf0'], [1, '#3a1f78']]); rr(ctx, 2, 14, 52, 32, 10); ctx.fill(); outline(3);
     ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.beginPath(); ctx.ellipse(28, 36, 16, 8, 0, 0, TAU); ctx.fill();
-    ctx.fillStyle = bossMain; for (const k of [0, 1]) { const bx = k ? 54 : 2, sg = k ? 1 : -1; ctx.beginPath(); ctx.moveTo(bx, 18); ctx.lineTo(bx + sg * 8, 6); ctx.lineTo(bx - sg * 6, 15); ctx.closePath(); ctx.fill(); outline(2.4); }
+    ctx.fillStyle = '#5a3aa8'; for (const k of [0, 1]) { const bx = k ? 54 : 2, sg = k ? 1 : -1; ctx.beginPath(); ctx.moveTo(bx, 18); ctx.lineTo(bx + sg * 8, 6); ctx.lineTo(bx - sg * 6, 15); ctx.closePath(); ctx.fill(); outline(2.4); }
     ctx.strokeStyle = aw ? '#ffb02a' : '#8a5a22'; ctx.lineWidth = 2.4; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(10, 30); ctx.lineTo(18, 37); ctx.lineTo(24, 31); ctx.lineTo(31, 41); ctx.moveTo(45, 24); ctx.lineTo(40, 33); ctx.lineTo(46, 38); ctx.stroke();
-    ctx.fillStyle = lg(ctx, 0, 0, 0, 22, fl ? [[0, '#ffffff'], [1, '#d8d4e8']] : [[0, 'hsl(' + bossHue + ',85%,76%)'], [1, bossMain]]); rr(ctx, 11, 2, 34, 23, 9); ctx.fill(); outline(3);
+    ctx.fillStyle = lg(ctx, 0, 0, 0, 22, fl ? [[0, '#ffffff'], [1, '#d8d4e8']] : [[0, '#a37bff'], [1, '#5a34b8']]); rr(ctx, 11, 2, 34, 23, 9); ctx.fill(); outline(3);
     ctx.fillStyle = lg(ctx, 0, -10, 0, 4, [[0, '#ffe46b'], [1, '#e59a1c']]);
     ctx.beginPath(); ctx.moveTo(12, 5); ctx.lineTo(11, -7); ctx.lineTo(20, 0); ctx.lineTo(28, -12); ctx.lineTo(36, 0); ctx.lineTo(45, -7); ctx.lineTo(44, 5); ctx.closePath(); ctx.fill(); outline(2.4);
     ctx.fillStyle = '#e63946'; for (const jx of [20, 28, 36]) { ctx.beginPath(); ctx.arc(jx, jx === 28 ? -3 : 1, 1.8, 0, TAU); ctx.fill(); }
@@ -1747,11 +1785,11 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
     ctx.fillStyle = INK; rr(ctx, 19, 17.5, 18, 6, 2.5); ctx.fill(); ctx.fillStyle = '#fff'; for (let i = 0; i < 4; i++) ctx.fillRect(21 + i * 4, 17.5, 2.6, 3);
     ctx.restore();
     if (aw) {
-      ctx.fillStyle = 'rgba(8,10,14,.82)'; rr(ctx, b.x, b.y - 24, b.w, 10, 5); ctx.fill();
+      ctx.fillStyle = 'rgba(8,10,14,.75)'; rr(ctx, b.x, b.y - 24, b.w, 10, 5); ctx.fill();
       ctx.fillStyle = lg(ctx, 0, b.y - 22, 0, b.y - 16, [[0, '#ff6a6a'], [1, '#c4162c']]);
       rr(ctx, b.x + 2, b.y - 22, Math.max(4, (b.w - 4) * b.hp / b.maxHp), 6, 3); ctx.fill();
     } else {
-      ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.font = 'bold 11px sans-serif'; ctx.fillText((b.name || 'JEFE').toUpperCase(), b.x - 20, b.y - 10 - Math.sin(t * .05) * 3);
+      ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = 'bold 12px sans-serif'; ctx.fillText('Z z', b.x + 22, b.y - 8 - Math.sin(t * .05) * 3);
     }
   }
 
