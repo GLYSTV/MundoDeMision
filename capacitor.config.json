@@ -4,6 +4,8 @@
   "webDir": "www",
   "bundledWebRuntime": false,
   "server": {
+    "url": "https://glystv.github.io/MundoDeMision/",
+    "cleartext": false,
     "androidScheme": "https"
   }
 }
