@@ -18,12 +18,10 @@ jobs:
       - name: Descargar proyecto
         uses: actions/checkout@v4
 
-       - name: Configurar Node
+      - name: Configurar Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
-
-          cache: npm
 
       - name: Configurar Java
         uses: actions/setup-java@v4
