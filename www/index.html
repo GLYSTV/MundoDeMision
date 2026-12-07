@@ -2324,22 +2324,10 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
     acc += Math.min(100, now - last); last = now;
     while (acc >= 16.667) { update(); acc -= 16.667; }
     draw();
-    if (window.MDM3DRender) {
-      window.MDM3DRender({
-        player, camX, tick: t, mission, sky: (TH && TH.sky) || ['#3f9fe0','#8fd0f2','#fbe9c4'],
-        ground: groundSegs.map(g => ({x:g[0], w:g[1]-g[0]})), platforms: platDefs,
-        blocks, spikes, scenery, coins: coinsArr || [], orbs: orbs || [],
-        enemies: enemies || [], boss, bolts: bolts || [], kof: kof.active ? kof : null,
-        groundColor: mission===1 ? '#81502e' : mission===2 ? '#cceaff' : (TH && TH.dc && TH.dc[2]) || '#61724b',
-        platformColor: (TH && TH.dc && TH.dc[1]) || '#8a7652',
-        trim: (TH && TH.pc) || '#d8b66b', decor: (TH && TH.dc && TH.dc[0]) || '#397c4b',
-        liquid: TH && TH.liq ? TH.liq[1] : null
-      });
-    }
+
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 })();
 </script>
-<script src="renderer3d.js"></script>
 </body></html>
