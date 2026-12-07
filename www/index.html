@@ -244,7 +244,81 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
 }
 .stage:fullscreen .cwrap, .stage:fullscreen canvas { width: 100%; height: 100%; aspect-ratio: auto; }
 .stage:fullscreen .view { width: 100vw !important; height: 100vh !important; }
+
+/* ===== MODO BATALLA DE JEFE ESTILO KING OF FIGHTERS + GRÁFICOS CINEMATOGRÁFICOS ===== */
+.kof-hud {
+  position: absolute; top: 8px; left: 10px; right: 10px; z-index: 6;
+  display: flex; flex-direction: column; gap: 4px; pointer-events: none;
+  font-family: 'Rajdhani', system-ui, sans-serif;
+}
+.kof-bars {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.kof-side { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.kof-side.boss { align-items: flex-end; }
+.kof-name {
+  font-weight: 700; font-size: clamp(11px, 2.2vw, 15px); letter-spacing: .08em;
+  text-transform: uppercase; color: #fff4c2; text-shadow: 0 2px 4px #000;
+  display: flex; align-items: center; gap: 6px;
+}
+.kof-hp-track {
+  width: 100%; height: 14px; background: rgba(10, 14, 24, .85);
+  border: 2px solid #f5d061; border-radius: 4px; overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,.7); position: relative;
+}
+.kof-hp-fill {
+  height: 100%; width: 100%; transition: width .08s linear;
+  background: linear-gradient(180deg, #ffe66b 0%, #f59e0b 55%, #b45309 100%);
+}
+.kof-side.boss .kof-hp-fill {
+  margin-left: auto;
+  background: linear-gradient(180deg, #ff6b6b 0%, #dc2626 55%, #7f1d1d 100%);
+}
+.kof-vs {
+  font-family: 'Cinzel', Georgia, serif; font-weight: 900;
+  font-size: clamp(14px, 3vw, 22px); color: #ffd447;
+  text-shadow: 0 0 10px #ff5500, 0 2px 4px #000; padding: 0 4px;
+}
+.kof-subrow {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.kof-pwr-track {
+  width: 44%; height: 8px; background: rgba(8, 16, 32, .85);
+  border: 1.5px solid #38bdf8; border-radius: 999px; overflow: hidden;
+}
+.kof-pwr-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8, #e0f2fe);
+  box-shadow: 0 0 8px #38bdf8;
+}
+.kof-pwr-fill.max {
+  background: linear-gradient(90deg, #f59e0b, #ef4444, #fef08a);
+  box-shadow: 0 0 12px #facc15;
+}
+.kof-combo {
+  font-weight: 800; font-size: clamp(16px, 3.6vw, 28px);
+  color: #fde047; text-shadow: 0 2px 0 #991b1b, 0 4px 12px #000;
+  letter-spacing: .04em; transform: scale(1); transition: transform .08s;
+}
+.kof-banner {
+  position: absolute; inset: 0; z-index: 7; display: flex; align-items: center;
+  justify-content: center; pointer-events: none;
+  background: radial-gradient(circle, rgba(220,38,38,.25), rgba(0,0,0,.65));
+}
+.kof-banner span {
+  font-family: 'Cinzel', Georgia, serif; font-weight: 900;
+  font-size: clamp(24px, 6vw, 52px); color: #fff;
+  text-transform: uppercase; letter-spacing: .12em;
+  text-shadow: 0 0 20px #ef4444, 0 4px 0 #7f1d1d, 0 10px 30px #000;
+  animation: kofPop .45s ease-out;
+}
+@keyframes kofPop { 0% { transform: scale(2.2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.pb.kof-punch { background: radial-gradient(circle at 35% 25%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%), linear-gradient(180deg, #ff5e5e, #b91c1c); }
+.pb.kof-heavy { background: radial-gradient(circle at 35% 25%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%), linear-gradient(180deg, #fb923c, #c2410c); }
+.pb.kof-super { background: radial-gradient(circle at 35% 25%, rgba(255,255,255,.65), rgba(255,255,255,0) 55%), linear-gradient(180deg, #38bdf8, #1d4ed8); }
+.pb.kof-super.ready { box-shadow: 0 0 16px #38bdf8, 0 6px 0 var(--ink); border-color: #fef08a; }
 </style>
+
 
 </head><body><div class="wrap">
   <header class="top">
@@ -272,6 +346,26 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
       <div class="cwrap">
         <canvas id="game" aria-label="Juego Mundo de Misión"></canvas>
         <div class="toast" id="toast"></div>
+        <div class="kof-hud" id="kofHud" hidden>
+          <div class="kof-bars">
+            <div class="kof-side hero">
+              <div class="kof-name"><span>HÉROE</span><span id="kofHeroHpTxt">1000</span></div>
+              <div class="kof-hp-track"><div class="kof-hp-fill" id="kofHeroHp"></div></div>
+            </div>
+            <div class="kof-vs">K.O.</div>
+            <div class="kof-side boss">
+              <div class="kof-name"><span id="kofBossHpTxt">1500</span><span id="kofBossName">REY SOMBRA</span></div>
+              <div class="kof-hp-track"><div class="kof-hp-fill" id="kofBossHp"></div></div>
+            </div>
+          </div>
+          <div class="kof-subrow">
+            <div class="kof-pwr-track"><div class="kof-pwr-fill" id="kofHeroPwr"></div></div>
+            <div class="kof-combo" id="kofCombo" hidden>2 HITS!</div>
+            <div class="kof-pwr-track"><div class="kof-pwr-fill" id="kofBossPwr"></div></div>
+          </div>
+        </div>
+        <div class="kof-banner" id="kofBanner" hidden><span id="kofBannerTxt">¡DUELO FINAL!</span></div>
+
         <div class="screen" id="screen">
           <img class="art" src="title-art.webp" alt="Mundo de Misión" draggable="false">
           <div class="info">
@@ -290,6 +384,9 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
       </div>
       <div class="acts">
         <button type="button" class="pb run" id="bB" aria-label="Correr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5 5 13.5h6l-1.5 8L19 10h-6z" fill="currentColor"/></svg><span>Correr</span></button>
+                <button type="button" class="pb kof-punch" id="bP1" hidden aria-label="Puño"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h9l3-3 3 3-4 6H6z" fill="currentColor"/></svg><span>Puño</span></button>
+        <button type="button" class="pb kof-heavy" id="bP2" hidden aria-label="Combo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-7z" fill="currentColor"/></svg><span>Fuerte</span></button>
+        <button type="button" class="pb kof-super" id="bSP" hidden aria-label="Especial"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg><span>Especial</span></button>
         <button type="button" class="pb atk off" id="bA" aria-label="Poder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.6 9l6.9.5-5.3 4.4 1.7 6.7L12 17l-5.9 3.6 1.7-6.7L2.5 9.5 9.4 9z" fill="currentColor"/></svg><span>Poder</span></button>
         <button type="button" class="pb jump" id="bJ" aria-label="Saltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Saltar</span></button>
       </div>
@@ -971,6 +1068,7 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
   }
 
   function spawnPlayer() {
+    if (typeof kof !== 'undefined') { kof.active = false; if (typeof syncKofHud === 'function') syncKofHud(); }
     rocks = []; lit = 0; slow = 0; strikes = []; mag = 0; flashT = 0;
     player = { x: cp === 2 ? CHECK2_X + 20 : cp === 1 ? CHECK_X + 40 : 80, y: GY - 70, w: PW, h: PHT, vx: 0, vy: 0, face: 1, onGround: false, wasGround: false, coyote: 0, buffer: 0, invuln: 90 };
   }
@@ -1046,6 +1144,11 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
     if (c === 'KeyM') { initAudio(); toggleMute(); return; }
     if (c === 'KeyF') { toggleFS(); return; }
     if ((c === 'Enter' || c === 'Space') && state !== 'play' && state !== 'dead') { initAudio(); resetGame(); return; }
+        if (kof.active && state === 'play') {
+      if ((c === 'KeyZ' || c === 'KeyJ') && !e.repeat) { initAudio(); heroKofAttack('punch'); return; }
+      if ((c === 'KeyX' || c === 'KeyK') && !e.repeat) { initAudio(); heroKofAttack('heavy'); return; }
+      if ((c === 'KeyC' || c === 'KeyL') && !e.repeat) { initAudio(); heroKofAttack('special'); return; }
+    }
     if (c === 'KeyZ' || c === 'KeyK') { keys.a = true; initAudio(); }
     if (c === 'ArrowLeft' || c === 'KeyA') keys.l = true;
     if (c === 'ArrowRight' || c === 'KeyD') keys.r = true;
@@ -1076,6 +1179,291 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
   function updateParts() {
     for (const p of parts) { p.x += p.vx; p.y += p.vy; p.vy += 0.15; p.life--; }
     parts = parts.filter(p => p.life > 0);
+  }
+
+  
+  // ---------- MODO BATALLA FINAL ESTILO KING OF FIGHTERS ----------
+  const kofHudEl = el('kofHud'), kofHeroHpEl = el('kofHeroHp'), kofBossHpEl = el('kofBossHp');
+  const kofHeroHpTxt = el('kofHeroHpTxt'), kofBossHpTxt = el('kofBossHpTxt'), kofBossNameEl = el('kofBossName');
+  const kofHeroPwrEl = el('kofHeroPwr'), kofBossPwrEl = el('kofBossPwr'), kofComboEl = el('kofCombo');
+  const kofBannerEl = el('kofBanner'), kofBannerTxt = el('kofBannerTxt');
+  const bP1 = el('bP1'), bP2 = el('bP2'), bSP = el('bSP'), bB = el('bB'), bA_btn = el('bA');
+
+  const kof = {
+    active: false,
+    bannerT: 0,
+    hitstop: 0,
+    combo: 0,
+    comboT: 0,
+    heroHp: 1000, heroMax: 1000, heroPwr: 0,
+    bossHp: 1500, bossMax: 1500, bossPwr: 0,
+    heroAtkT: 0, heroAtkType: '', heroHitDone: false,
+    bossAtkT: 0, bossAtkType: '', bossHitDone: false, bossAiT: 50,
+    heroAnim: 'idle', bossAnim: 'idle',
+    waves: []
+  };
+
+  function showKofBanner(txt, frames) {
+    kofBannerTxt.textContent = txt;
+    kofBannerEl.hidden = false;
+    kof.bannerT = frames || 90;
+  }
+
+  function syncKofHud() {
+    if (!kof.active) {
+      kofHudEl.hidden = true;
+      bP1.hidden = true; bP2.hidden = true; bSP.hidden = true;
+      bB.hidden = false; bA_btn.hidden = false;
+      return;
+    }
+    kofHudEl.hidden = false;
+    bP1.hidden = false; bP2.hidden = false; bSP.hidden = false;
+    bB.hidden = true; bA_btn.hidden = true;
+
+    kofHeroHpEl.style.width = Math.max(0, (kof.heroHp / kof.heroMax) * 100) + '%';
+    kofBossHpEl.style.width = Math.max(0, (kof.bossHp / kof.bossMax) * 100) + '%';
+    kofHeroHpTxt.textContent = Math.max(0, Math.ceil(kof.heroHp));
+    kofBossHpTxt.textContent = Math.max(0, Math.ceil(kof.bossHp));
+    kofHeroPwrEl.style.width = Math.min(100, kof.heroPwr) + '%';
+    kofBossPwrEl.style.width = Math.min(100, kof.bossPwr) + '%';
+    kofHeroPwrEl.classList.toggle('max', kof.heroPwr >= 50);
+    bSP.classList.toggle('ready', kof.heroPwr >= 50);
+
+    if (kof.combo >= 2) {
+      kofComboEl.hidden = false;
+      kofComboEl.textContent = kof.combo + ' HITS!';
+    } else {
+      kofComboEl.hidden = true;
+    }
+  }
+
+  function startKofBossDuel() {
+    if (kof.active || !boss || !boss.alive) return;
+    kof.active = true;
+    kof.heroMax = 1000; kof.heroHp = 1000; kof.heroPwr = 40;
+    kof.bossMax = 1400 + mission * 180; kof.bossHp = kof.bossMax; kof.bossPwr = 20;
+    kof.combo = 0; kof.comboT = 0; kof.hitstop = 0;
+    kof.heroAtkT = 0; kof.bossAtkT = 0; kof.waves = [];
+    // Clear remaining guards so arena is clean 1v1
+    enemies.forEach(e => { if (e.type === 'guard') e.alive = false; });
+    boss.awake = true;
+    boss.minX = 3120; boss.maxX = 3510;
+    player.x = 3200; player.y = GY - player.h; player.vx = 0; player.vy = 0; player.face = 1;
+    boss.x = 3420; boss.y = GY - boss.h; boss.dir = -1;
+    kofBossNameEl.textContent = mission === 0 ? 'REY SOMBRA' : ('GUARDIÁN DE ' + TH.n.toUpperCase());
+    sfx.boss();
+    shake = 10;
+    showKofBanner('¡DUELO FINAL K.O.F.!', 95);
+    syncKofHud();
+  }
+
+  function heroKofAttack(kind) {
+    if (!kof.active || state !== 'play' || kof.bannerT > 40) return;
+    // Allow Special Cancel if currently hitting with punch/heavy!
+    const canCancel = kof.heroAtkT > 0 && kof.heroHitDone && (kind === 'special' || kind === 'super');
+    if (kof.heroAtkT > 0 && !canCancel) return;
+
+    if (kind === 'punch') {
+      kof.heroAtkType = 'punch'; kof.heroAtkT = 14; kof.heroHitDone = false; kof.heroAnim = 'punch';
+      sfx.stomp();
+    } else if (kind === 'heavy') {
+      kof.heroAtkType = 'heavy'; kof.heroAtkT = 22; kof.heroHitDone = false; kof.heroAnim = 'heavy';
+      sfx.boss();
+    } else if (kind === 'special') {
+      if (kof.heroPwr >= 100) {
+        // SUPER DESPERATION MOVE (OROCHI / POWER GEYSER)
+        kof.heroPwr = 0;
+        kof.heroAtkType = 'super'; kof.heroAtkT = 32; kof.heroHitDone = false; kof.heroAnim = 'super';
+        flashT = 24; shake = 14; sfx.win();
+        const dir = boss.x >= player.x ? 1 : -1;
+        player.face = dir;
+        kof.waves.push({ owner: 'hero', x: player.x + dir * 24, y: GY - 54, w: 46, h: 52, vx: dir * 11, dmg: 340, super: true, life: 90 });
+        burst(player.x + 13, player.y + 18, 26, '#38bdf8', 4.5);
+        showKofBanner('¡SÚPER PODER MÁXIMO!', 55);
+      } else if (kof.heroPwr >= 50) {
+        // SPECIAL WAVE (POWER WAVE)
+        kof.heroPwr -= 50;
+        kof.heroAtkType = 'wave'; kof.heroAtkT = 20; kof.heroHitDone = false; kof.heroAnim = 'special';
+        sfx.zap(); shake = 6;
+        const dir = boss.x >= player.x ? 1 : -1;
+        player.face = dir;
+        kof.waves.push({ owner: 'hero', x: player.x + dir * 20, y: GY - 36, w: 30, h: 32, vx: dir * 9.5, dmg: 175, super: false, life: 90 });
+        burst(player.x + 13, player.y + 18, 14, '#facc15', 3);
+      } else {
+        // Quick dash uppercut when power < 50
+        kof.heroAtkType = 'upper'; kof.heroAtkT = 18; kof.heroHitDone = false; kof.heroAnim = 'heavy';
+        player.vx = (boss.x >= player.x ? 1 : -1) * 7.5;
+        player.vy = -6.5;
+        sfx.jump();
+      }
+    }
+    syncKofHud();
+  }
+
+  function bindKofBtn(btn, kind) {
+    const on = e => { e.preventDefault(); initAudio(); heroKofAttack(kind); btn.classList.add('on'); };
+    const off = () => btn.classList.remove('on');
+    btn.addEventListener('pointerdown', on);
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => btn.addEventListener(ev, off));
+  }
+  bindKofBtn(bP1, 'punch');
+  bindKofBtn(bP2, 'heavy');
+  bindKofBtn(bSP, 'special');
+
+  function updateKofBossFight() {
+    if (kof.bannerT > 0) {
+      kof.bannerT--;
+      if (kof.bannerT <= 0) kofBannerEl.hidden = true;
+    }
+    if (kof.hitstop > 0) {
+      kof.hitstop--;
+      return;
+    }
+    if (kof.comboT > 0) {
+      kof.comboT--;
+      if (kof.comboT <= 0) { kof.combo = 0; syncKofHud(); }
+    }
+
+    const p = player, b = boss;
+    // Face each other automatically
+    p.face = b.x >= p.x ? 1 : -1;
+    b.dir = p.x >= b.x ? 1 : -1;
+
+    // Player movement inside arena [3110..3525]
+    const acc = 0.85, top = 4.6;
+    if (keys.l) p.vx -= acc;
+    if (keys.r) p.vx += acc;
+    if (!keys.l && !keys.r) p.vx *= 0.78;
+    p.vx = clamp(p.vx, -top, top);
+    p.coyote = p.onGround ? 6 : p.coyote - 1;
+    p.buffer--;
+    if (p.buffer > 0 && p.coyote > 0) {
+      p.vy = -11.5; p.onGround = false; p.coyote = 0; p.buffer = 0; sfx.jump();
+    }
+    p.vy = Math.min(13, p.vy + 0.58);
+    p.x = clamp(p.x + p.vx, 3115, 3515 - p.w);
+    p.y += p.vy;
+    if (p.y >= GY - p.h) { p.y = GY - p.h; p.vy = 0; p.onGround = true; }
+    if (p.invuln > 0) p.invuln--;
+
+    // Hero melee hit detection
+    if (kof.heroAtkT > 0) {
+      kof.heroAtkT--;
+      if (!kof.heroHitDone && kof.heroAtkT <= 10 && ['punch', 'heavy', 'upper'].includes(kof.heroAtkType)) {
+        const reach = kof.heroAtkType === 'heavy' ? 68 : 56;
+        const dist = Math.abs((p.x + p.w / 2) - (b.x + b.w / 2));
+        if (dist <= reach + b.w * 0.45 && Math.abs(p.y - b.y) < 70) {
+          kof.heroHitDone = true;
+          const dmg = kof.heroAtkType === 'punch' ? 65 : kof.heroAtkType === 'heavy' ? 125 : 105;
+          kof.bossHp = Math.max(0, kof.bossHp - dmg);
+          kof.heroPwr = Math.min(100, kof.heroPwr + (kof.heroAtkType === 'punch' ? 14 : 22));
+          kof.bossPwr = Math.min(100, kof.bossPwr + 8);
+          kof.combo++; kof.comboT = 95;
+          kof.hitstop = kof.heroAtkType === 'punch' ? 3 : 6;
+          shake = kof.heroAtkType === 'punch' ? 5 : 10;
+          b.flash = 8;
+          b.x = clamp(b.x + p.face * (kof.heroAtkType === 'punch' ? 14 : 28), 3120, 3525 - b.w);
+          sfx.boss();
+          burst(b.x + b.w / 2, b.y + 26, 14, kof.heroAtkType === 'punch' ? '#fde047' : '#fb923c', 3.4);
+          syncKofHud();
+        }
+      }
+      if (kof.heroAtkT <= 0) kof.heroAnim = 'idle';
+    }
+
+    // Boss KOF AI (rushes, punches, jumps, fires energy waves & desperation slam)
+    if (b.flash > 0) b.flash--;
+    kof.bossAiT--;
+    const distToHero = Math.abs((p.x + p.w / 2) - (b.x + b.w / 2));
+
+    if (kof.bossAtkT > 0) {
+      kof.bossAtkT--;
+      if (!kof.bossHitDone && kof.bossAtkT === 10 && kof.bossAtkType === 'melee') {
+        if (distToHero < 74 && Math.abs(p.y - b.y) < 65) {
+          kof.bossHitDone = true;
+          const blocking = (p.face === 1 && keys.l) || (p.face === -1 && keys.r);
+          const dmg = blocking ? 18 : 115;
+          kof.heroHp = Math.max(0, kof.heroHp - dmg);
+          kof.heroPwr = Math.min(100, kof.heroPwr + 12);
+          kof.hitstop = 5; shake = blocking ? 3 : 9;
+          p.vx = b.dir * (blocking ? 4 : 9);
+          sfx.hurt();
+          burst(p.x + p.w / 2, p.y + 18, 12, blocking ? '#38bdf8' : '#ef4444', 3);
+          if (blocking) toast('¡Guardia KOF!', 900);
+          syncKofHud();
+        }
+      }
+      if (kof.bossAtkT <= 0) kof.bossAnim = 'idle';
+    } else {
+      // Move toward or space against player
+      if (distToHero > 68) {
+        b.x += b.dir * 2.3;
+      } else if (kof.bossAiT <= 0) {
+        // Close range punch combo!
+        kof.bossAtkType = 'melee'; kof.bossAtkT = 22; kof.bossHitDone = false; kof.bossAnim = 'punch';
+        kof.bossAiT = 42;
+      }
+      if (kof.bossAiT <= 0 && distToHero >= 68) {
+        if (kof.bossPwr >= 60) {
+          // Boss special wave
+          kof.bossPwr -= 60;
+          kof.bossAtkType = 'wave'; kof.bossAtkT = 22; kof.bossAnim = 'special';
+          kof.waves.push({ owner: 'boss', x: b.x + (b.dir > 0 ? b.w : -28), y: GY - 42, w: 32, h: 34, vx: b.dir * 7.8, dmg: 145, super: true, life: 110 });
+          sfx.boss(); shake = 7;
+          kof.bossAiT = 65;
+        } else {
+          // Jump dash attack
+          b.vy = -9.5; b.x += b.dir * 18;
+          kof.bossAiT = 55;
+        }
+        syncKofHud();
+      }
+    }
+
+    b.vy += 0.55; b.y += b.vy;
+    if (b.y >= GY - b.h) { b.y = GY - b.h; b.vy = 0; }
+    b.x = clamp(b.x, 3120, 3525 - b.w);
+
+    // Update energy projectiles
+    for (const w of kof.waves) {
+      w.x += w.vx; w.life--;
+      if (w.life <= 0) { w.dead = true; continue; }
+      if (w.owner === 'hero' && hit(w, b)) {
+        w.dead = true;
+        kof.bossHp = Math.max(0, kof.bossHp - w.dmg);
+        kof.combo++; kof.comboT = 95;
+        kof.hitstop = w.super ? 8 : 5;
+        shake = w.super ? 14 : 8;
+        b.flash = 10;
+        b.x = clamp(b.x + Math.sign(w.vx) * (w.super ? 36 : 20), 3120, 3525 - b.w);
+        burst(b.x + b.w / 2, b.y + 28, w.super ? 28 : 16, w.super ? '#38bdf8' : '#facc15', 4);
+        sfx.boss();
+        syncKofHud();
+      } else if (w.owner === 'boss' && hit(w, p)) {
+        w.dead = true;
+        const blocking = (p.face === 1 && keys.l) || (p.face === -1 && keys.r);
+        const dmg = blocking ? Math.round(w.dmg * 0.2) : w.dmg;
+        kof.heroHp = Math.max(0, kof.heroHp - dmg);
+        kof.heroPwr = Math.min(100, kof.heroPwr + 15);
+        kof.hitstop = 5; shake = 8;
+        burst(p.x + p.w / 2, p.y + 18, 16, '#ef4444', 3.5);
+        sfx.hurt();
+        syncKofHud();
+      }
+    }
+    kof.waves = kof.waves.filter(w => !w.dead);
+
+    // Check K.O. outcomes
+    if (kof.bossHp <= 0) {
+      kof.active = false;
+      syncKofHud();
+      showKofBanner('¡K.O.! ¡VICTORIA!', 90);
+      defeatBoss();
+    } else if (kof.heroHp <= 0) {
+      kof.active = false;
+      syncKofHud();
+      die();
+    }
   }
 
   // ---------- update ----------
@@ -1320,7 +1708,11 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
     updateParts();
     if (shake > 0) shake *= 0.88;
     for (const b of blocks) if (b.bump > 0) b.bump--;
-    if (state === 'play') { updatePlayer(); if (state === 'play') updateWorld(); }
+    if (state === 'play') {
+      if (!kof.active && boss && boss.alive && player && player.x > 3120) startKofBossDuel();
+      if (kof.active) updateKofBossFight();
+      else { updatePlayer(); if (state === 'play') updateWorld(); }
+    }
     else if (state === 'dead') {
       deadTimer++; player.vy += 0.5; player.y += player.vy;
       if (deadTimer > 100) {
@@ -1336,7 +1728,12 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
       hearts = hearts.filter(h => h.life > 0);
     }
     if (player) {
-      camX += (clamp(player.x - W * .375, 0, WORLD - W) - camX) * 0.12;
+      if (kof.active && boss && boss.alive) {
+        const mid = (player.x + boss.x + boss.w * 0.5) * 0.5;
+        camX += (clamp(mid - W * 0.5, 3050, WORLD - W) - camX) * 0.18;
+      } else {
+        camX += (clamp(player.x - W * .375, 0, WORLD - W) - camX) * 0.12;
+      }
       const pr = clamp(player.x / 3560, 0, 1);
       if (Math.abs(pr - lastPr) > 0.002) { lastPr = pr; prog.style.width = (pr * 100).toFixed(1) + '%'; }
     }
@@ -1901,6 +2298,15 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
     drawOrbs(); enemies.forEach(e => { if (e.alive && Math.abs(e.y + e.h - GY) < 8) { ctx.fillStyle = 'rgba(10,20,40,.28)'; ctx.beginPath(); ctx.ellipse(e.x + e.w / 2, GY + 1, e.w * .6, 4, 0, 0, TAU); ctx.fill(); } if (e.type === 'turret') drawTurret(e); else drawEnemy(e); if (e.alive && e.fz > 0) { ctx.fillStyle = 'rgba(160,225,255,.6)'; rr(ctx, e.x - 2, e.y - 2, e.w + 4, e.h + 4, 6); ctx.fill(); } }); drawBoss(); drawShots();
     if (player) drawPlayer();
     drawBolts();
+    if (kof && kof.waves) {
+      for (const w of kof.waves) {
+        const cx = w.x + w.w * 0.5, cy = w.y + w.h * 0.5;
+        glow(cx, cy, w.super ? 48 : 30, w.owner === 'hero' ? 'rgba(56,189,248,.75)' : 'rgba(239,68,68,.75)');
+        ctx.fillStyle = w.owner === 'hero' ? '#e0f2fe' : '#fecaca';
+        ctx.beginPath(); ctx.ellipse(cx, cy, w.w * 0.5, w.h * 0.42, 0, 0, TAU); ctx.fill();
+      }
+    }
+
     drawHearts(); drawParts();
     ctx.restore();
     ctx.restore();
@@ -1923,7 +2329,7 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
         player, camX, tick: t, mission, sky: (TH && TH.sky) || ['#3f9fe0','#8fd0f2','#fbe9c4'],
         ground: groundSegs.map(g => ({x:g[0], w:g[1]-g[0]})), platforms: platDefs,
         blocks, spikes, scenery, coins: coinsArr || [], orbs: orbs || [],
-        enemies: enemies || [], boss, bolts: bolts || [],
+        enemies: enemies || [], boss, bolts: bolts || [], kof: kof.active ? kof : null,
         groundColor: mission===1 ? '#81502e' : mission===2 ? '#cceaff' : (TH && TH.dc && TH.dc[2]) || '#61724b',
         platformColor: (TH && TH.dc && TH.dc[1]) || '#8a7652',
         trim: (TH && TH.pc) || '#d8b66b', decor: (TH && TH.dc && TH.dc[0]) || '#397c4b',
@@ -1935,4 +2341,5 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
   requestAnimationFrame(frame);
 })();
 </script>
+<script src="renderer3d.js"></script>
 </body></html>
