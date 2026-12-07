@@ -1,32 +1,18 @@
-MUNDO DE MISIÓN — ACTUALIZACIÓN WEB AUTOMÁTICA
+MUNDO DE MISIÓN — ZIP PREPARADO PARA GITHUB
 
-ARCHIVOS INCLUIDOS
-1) capacitor.config.json
-2) .github/workflows/publish-game.yml
-3) .github/workflows/build-apk.yml
+Este paquete conserva el juego original y el combate arcade lateral integrado para el enfrentamiento final contra el Rey Sombra.
 
-QUÉ HACE
-- publish-game.yml publica el contenido de www/ en GitHub Pages cada vez que subes cambios a www/ en la rama main.
-- build-apk.yml deja de compilar el APK cuando el cambio es únicamente dentro de www/.
-- capacitor.config.json configura la app para abrir el juego publicado en GitHub Pages.
+SUBIDA
+1. Descomprime el ZIP.
+2. En GitHub, abre el repositorio MundoDeMision.
+3. Sube el CONTENIDO de la carpeta MundoDeMision-main a la raíz de la rama main.
+4. En Settings > Pages selecciona GitHub Actions.
+5. En Actions ejecuta Publicar juego web automáticamente si no comienza solo.
+6. El APK se genera con Crear APK - Mundo de Mision.
 
-INSTALACIÓN (UNA SOLA VEZ)
-1. En el repositorio GLYSTV/MundoDeMision, reemplaza capacitor.config.json por el incluido.
-2. En .github/workflows/, reemplaza build-apk.yml por el incluido.
-3. En .github/workflows/, agrega publish-game.yml.
-4. En GitHub abre Settings > Pages y selecciona como Source: GitHub Actions.
-5. Haz un commit con estos cambios. La modificación de capacitor.config.json hará que se genere un APK nuevo.
-6. Espera a que termine "Publicar juego web automáticamente" y "Crear APK - Mundo de Mision".
-7. Instala ese APK nuevo UNA SOLA VEZ.
+ARCHIVOS DE COMBATE
+- www/fight.js: combate arcade, controles, combos, bloqueo, poderes, súper y rival automático.
+- www/index.html: juego principal que inicia el combate al llegar al jefe final.
 
-DESPUÉS DE ESO
-- Para cambiar el juego, reemplaza www/index.html y/o los archivos de www/ (imágenes, sonidos, JS, etc.) y súbelos a la rama main.
-- GitHub publicará el juego web automáticamente.
-- La app instalada cargará el juego actualizado al conectarse a Internet.
-- No tendrás que volver a compilar el APK por cambios de HTML, CSS, JavaScript, imágenes o sonidos que estén dentro de www/.
-
-IMPORTANTE
-- Se necesita Internet para cargar la versión remota.
-- Si cambias funciones nativas de Android, plugins de Capacitor, permisos, icono, orientación o configuración nativa, sí hará falta compilar e instalar un APK nuevo.
-- La URL configurada es https://glystv.github.io/MundoDeMision/ . Si GitHub Pages muestra otra URL en Settings > Pages, cambia el valor de server.url por esa dirección exacta y compila de nuevo.
-- Mantén el contenido del juego dentro de www/ y conserva las rutas relativas de sus recursos.
+NOTA IMPORTANTE
+El combate estilo KOF está conectado al enfrentamiento final actual. Esta entrega no convierte todavía las 20 misiones en combates KOF separados.
