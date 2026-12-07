@@ -15,13 +15,15 @@ INSTALACIÓN (UNA SOLA VEZ)
 2. En .github/workflows/, reemplaza build-apk.yml por el incluido.
 3. En .github/workflows/, agrega publish-game.yml.
 4. En GitHub abre Settings > Pages y selecciona como Source: GitHub Actions.
-5. Haz un commit con estos cambios.
-6. Ejecuta "Crear APK - Mundo de Mision" y descarga el artefacto APK.
-7. Instala el APK nuevo.
+5. Haz un commit con estos cambios. La modificación de capacitor.config.json hará que se genere un APK nuevo.
+6. Espera a que termine "Publicar juego web automáticamente" y "Crear APK - Mundo de Mision".
+7. Instala ese APK nuevo UNA SOLA VEZ.
 
 DESPUÉS DE ESO
-- Para incorporar cambios en HTML, CSS, JavaScript, imágenes o sonidos dentro de www/, debes volver a compilar el APK e instalar la nueva versión.
-- Esta configuración utiliza los archivos locales incluidos en el APK y no necesita GitHub Pages para ejecutar el juego.
+- Para cambiar el juego, reemplaza www/index.html y/o los archivos de www/ (imágenes, sonidos, JS, etc.) y súbelos a la rama main.
+- GitHub publicará el juego web automáticamente.
+- La app instalada cargará el juego actualizado al conectarse a Internet.
+- No tendrás que volver a compilar el APK por cambios de HTML, CSS, JavaScript, imágenes o sonidos que estén dentro de www/.
 
 IMPORTANTE
 - Se necesita Internet para cargar la versión remota.

@@ -45,25 +45,29 @@
   const MV = {
     p1: { d: 16, a: [4, 8], dmg: 5, r: 58, kb: 2.5, an: 'p', arm: 0 }, p2: { d: 17, a: [4, 8], dmg: 6, r: 62, kb: 3, an: 'p', arm: 1 },
     p3: { d: 26, a: [8, 12], dmg: 10, r: 74, kb: 8, an: 'p3', kd: 1 }, k: { d: 26, a: [9, 13], dmg: 10, r: 82, kb: 6, an: 'k', kd: 1, lunge: 3 },
-    up: { d: 34, a: [4, 15], dmg: 14, r: 62, kb: 3, an: 'up', kd: 1, jump: -12.5 }, fb: { d: 30, cast: 14, an: 'cast', cost: 20 }, sup: { d: 80, cast: 34, an: 'sup', cost: 100 }
+    up: { d: 34, a: [4, 15], dmg: 14, r: 62, kb: 3, an: 'up', kd: 1, jump: -12.5 }, sw: { d: 28, a: [8, 13], dmg: 8, r: 84, kb: 5, an: 'sw', kd: 1 }, ak: { d: 24, a: [3, 20], dmg: 9, r: 66, kb: 4, an: 'k' }, fb: { d: 30, cast: 14, an: 'cast', cost: 20 }, sup: { d: 80, cast: 34, an: 'sup', cost: 100 }
   };
   let G = null; // estado de la pelea
 
   function mk(x, face, o) { return Object.assign({ x, y: GY, vx: 0, vy: 0, face, hp: 100, lag: 100, pw: 0, st: 'idle', t: 0, mv: null, did: false, stun: 0, inv: 0, wins: 0, air: false, dt: 0 }, o); }
   const PAL = {
-    hero: { skin: '#e0ae88', skin2: '#a8704c', top: '#c8283a', top2: '#6a0e1c', pants: '#23408c', pants2: '#0e1c4a', boots: '#2a1a14', belt: '#d9a53a', hair: '#1c1410', band: '#f4efe4', glow: '#7fe0ff' },
+    hero: { skin: '#c99677', skin2: '#7a4a36', top: '#262c38', top2: '#07090d', pants: '#2e323a', pants2: '#0b0d11', boots: '#0a0a0a', belt: '#7a1820', hair: '#120d0a', band: '#b8222c', glow: '#7fe0ff' },
     boss: { skin: '#9a8fb8', skin2: '#4a4068', top: '#2a2040', top2: '#0c0818', pants: '#1c1630', pants2: '#08060e', boots: '#120c1c', belt: '#c89a2a', hair: '#120c1c', band: '#ffd24a', glow: '#b070ff' }
   };
 
+  function mix(h, k) { const n = parseInt(h.replace('#', '').slice(0, 6), 16), ch = s => Math.round(clamp(((n >> s) & 255) * k, 0, 255)); return `rgb(${ch(16)},${ch(8)},${ch(0)})`; }
+  function bossPal() { const a = /^#[0-9a-f]{6}$/i.test(G.acc) ? G.acc : '#b070ff'; return { skin: mix(a, .55), skin2: mix(a, .22), top: mix(a, .26), top2: mix(a, .07), pants: mix(a, .2), pants2: mix(a, .05), boots: '#0c0810', belt: '#b8902a', hair: '#0c0810', band: a, glow: a }; }
   function start(o) {
     const lv = o.level || 0;
-    G = { o, sky: o.sky || ['#1a1030', '#4a2a6a', '#e08a4a'], acc: o.accent || '#b070ff', name: (o.name || 'REY SOMBRA').toUpperCase(), diff: clamp(.45 + lv * .03, .45, 1), round: 1, ph: 'intro', pt: 0, t: 0, shots: [], fx: [], hs: 0, shake: 0, flash: 0, combo: 0, comboT: 0, comboWho: 0, slow: 1, banner: '', timer: 3600, ai: { cd: 40, q: [], g: 0, in: {} }, em: [] };
+    const NM = ['Rey Sombra', 'Señor de la Ceniza', 'Reina del Hielo', 'Titán del Cielo', 'Faraón de Arena', 'Kraken Abisal', 'Espectro del Bosque', 'Autómata Supremo', 'Comandante Orbital', 'Señor del Trueno', 'Guardián Magnético', 'Tritón de Coral', 'Medusa Eléctrica', 'Sacerdote Hundido', 'Coloso de Cristal', 'Rey de la Selva', 'Señor de la Lava', 'Reina Lunar', 'Lord Tormenta', 'El Leviatán'];
+    o.name = NM[lv % 20];
+    G = { o, sky: o.sky || ['#1a1030', '#4a2a6a', '#e08a4a'], acc: o.accent || '#b070ff', name: (o.name || 'REY SOMBRA').toUpperCase(), diff: clamp(.45 + lv * .03, .45, 1), lv, round: 1, ph: 'intro', pt: 0, t: 0, shots: [], fx: [], hs: 0, shake: 0, flash: 0, combo: 0, comboT: 0, comboWho: 0, slow: 1, banner: '', timer: 3600, ai: { cd: 40, q: [], g: 0, in: {} }, em: [] };
     for (let i = 0; i < 40; i++) G.em.push({ x: rnd(0, W), y: rnd(0, GY), v: rnd(.3, 1.2), s: rnd(.8, 2.2) });
     resetRound(); buildBG(); cv.style.display = 'block'; ui.style.display = matchMedia('(pointer: coarse)').matches ? 'block' : 'none'; Object.keys(K).forEach(k => K[k] = 0); snd.fire();
   }
   function resetRound() {
     const a = G.p, b = G.b;
-    G.p = mk(250, 1, { pal: PAL.hero, wins: a ? a.wins : 0, isP: 1, pw: a ? a.pw * .5 : 0 }); G.b = mk(550, -1, { pal: PAL.boss, wins: b ? b.wins : 0, boss: 1, pw: b ? b.pw * .5 : 0, hpMax: 100 });
+    G.p = mk(250, 1, { pal: PAL.hero, wins: a ? a.wins : 0, isP: 1, pw: a ? a.pw * .5 : 0 }); G.b = mk(550, -1, { pal: bossPal(), wins: b ? b.wins : 0, boss: 1, pw: b ? b.pw * .5 : 0, hpMax: 100 });
     G.shots = []; G.ph = 'intro'; G.pt = 0; G.timer = 3600; G.combo = 0;
   }
 
@@ -104,7 +108,7 @@
     else if (f.mv) {
       f.t++; const m = f.mv;
       if (m.lunge && f.t < m.a[1]) f.x += f.face * m.lunge;
-      if (m.jump) { f.vy += .6; f.y += f.vy; f.x += f.face * 1.5; if (f.y >= GY) { f.y = GY; f.air = false; } }
+      if (m.jump || f.air) { f.vy += .6; f.y += f.vy; f.x += f.face * 1.5; if (f.y >= GY) { f.y = GY; f.air = false; } }
       if (m.cast && f.t === m.cast) cast(f, f.mn);
       if (m.dmg && !f.did && f.t >= m.a[0] && f.t <= m.a[1]) tryHit(f, foe, m);
       // cadena de golpes (combo)
@@ -115,6 +119,7 @@
       const sp = inp.g ? 0 : 3.3 * (f.boss ? .7 + G.diff * .4 : 1); f.face = foe.x > f.x ? 1 : -1;
       if (gr) { f.vx = inp.l ? -sp : inp.r ? sp : 0; f.blk = !!inp.g; if (inp.u && !f.blk) { f.vy = -13; f.air = true; f.vx = (inp.r ? 1 : inp.l ? -1 : 0) * 4.2; } }
       f.x += f.vx; if (f.air) { f.vy += .65; f.y += f.vy; if (f.y >= GY) { f.y = GY; f.vy = 0; f.air = false; } }
+      if (gr && inp.g && inp.k) startMv(f, 'sw'); else if (!gr && inp.k) startMv(f, 'ak');
       if (gr && !f.blk) {
         if (inp.s && f.pw >= 100) { f.pw -= 100; startMv(f, 'sup'); f.inv = 20; G.flash = 1; G.hs = 14; }
         else if (inp.s && f.pw >= 20) { f.pw -= 20; startMv(f, 'fb'); }
@@ -127,7 +132,8 @@
   }
   function cast(f, n) {
     const big = n === 'sup'; snd.fire();
-    G.shots.push({ x: f.x + f.face * 46, y: f.y - 78, vx: f.face * (big ? 9 : 7.5), own: f, dmg: big ? 34 : 11, big, col: f.isP ? (G.o.pc || '#7fe0ff') : G.acc, life: 110, kd: big });
+    const col = f.isP ? (G.o.pc || '#7fe0ff') : G.acc, mk1 = (y, vy, dmg, kd) => G.shots.push({ x: f.x + f.face * 46, y, vy: vy || 0, vx: f.face * (big ? 9 : 7.5), own: f, dmg: dmg, big, col, life: 110, kd });
+    if (big) mk1(f.y - 78, 0, 34, 1); else if (f.boss && G.lv % 3 === 1) { mk1(f.y - 78, -1.6, 8); mk1(f.y - 78, 0, 8); mk1(f.y - 78, 1.6, 8); } else if (f.boss && G.lv % 3 === 2) mk1(f.y - 40, 0, 14, 1); else mk1(f.y - 78, 0, 11);
   }
   function tryHit(f, foe, m) {
     const dx = (foe.x - f.x) * f.face, dy = Math.abs(foe.y - f.y);
@@ -171,14 +177,14 @@
     if (G.ph === 'fight') {
       G.timer--; const bi = ai();
       stepFighter(p, ep, b); stepFighter(b, bi, p);
-      if (!p.air && !b.air && Math.abs(p.x - b.x) < 34) { const s = p.x < b.x ? -1 : 1; p.x += s * 1.5; b.x -= s * 1.5; }
+      if (!p.air && !b.air && Math.abs(p.x - b.x) < 64) { const s = p.x < b.x ? -1 : 1; p.x += s * 2; b.x -= s * 2; }
       if (p.hp <= 0 || b.hp <= 0 || G.timer <= 0) { const pw = p.hp > 0 && (b.hp <= 0 || p.hp / 100 >= b.hp / 100); if (pw) p.wins++; else b.wins++; G.rw = pw; G.ph = 'ko'; G.pt = 0; G.slow = .35; snd.ko(); G.flash = 1; }
     } else if (G.ph === 'ko') {
       stepFighter(p, {}, b); stepFighter(b, {}, p); if (G.pt > 150) { G.slow = 1; if (p.wins >= 2 || b.wins >= 2) { G.ph = 'end'; G.pt = 0; } else { G.round++; resetRound(); } }
     } else if (G.ph === 'intro') { stepFighter(p, {}, b); stepFighter(b, {}, p); }
     else if (G.ph === 'end') { if (G.pt > 170) { finish(); return; } }
     for (const s of G.shots) {
-      s.x += s.vx; s.life--; const f = s.own, foe = f.isP ? b : p;
+      s.x += s.vx; s.y += s.vy || 0; s.life--; const f = s.own, foe = f.isP ? b : p;
       if (Math.abs(s.x - foe.x) < 30 && Math.abs((s.y + 60) - foe.y) < 90 && foe.st !== 'down' && foe.st !== 'fly' && foe.inv <= 0) { s.life = 0; land(f, foe, s.dmg, 6, s.kd, s.x, s.y); }
       for (const o of G.shots) if (o !== s && o.own !== s.own && !s.big && !o.big && Math.abs(o.x - s.x) < 22 && Math.abs(o.y - s.y) < 26) { s.life = 0; o.life = 0; spark(s.x, s.y, '#fff', 14); fxRing(s.x, s.y, '#fff', 40); snd.block(); }
       if (s.x < -40 || s.x > W + 40) s.life = 0;
@@ -210,6 +216,7 @@
       const u = clamp(f.t / m.d, 0, 1), a0 = m.a ? m.a[0] / m.d : .3, ex = m.a ? clamp((f.t - m.a[0] + 3) / 5, 0, 1) * (f.t > m.a[1] + 2 ? clamp(1 - (f.t - m.a[1] - 2) / 8, 0, 1) : 1) : 0;
       if (m.an === 'p' || m.an === 'p3') { const arm = m.arm ? 'ba' : 'fa'; o[arm] = [1 + ex * .6, 1.2 + ex * .4]; o.tl = .1 + ex * .35; o.fl = [.5, .1]; if (m.an === 'p3') { o.fa = [1.57, 1.57 * ex + .5]; o.tl = .5 * ex; o.cr = 6; } }
       if (m.an === 'k') { o.fl = [.4 + ex * 1.1, .3 + ex * 1.2]; o.tl = -.15 - ex * .3; o.cr = 0; o.bl = [-.15, -.05]; }
+      if (m.an === 'sw') { o.cr = 34; o.fl = [.3 + ex * 1.2, .2 + ex * 1.25]; o.tl = -.35; o.fa = [.4, 1.2]; o.ba = [.2, 1]; o.bl = [-.6, .6]; }
       if (m.an === 'up') { o.fa = [2.9, 3.0]; o.tl = -.1; o.fl = [.9, 1.5]; o.bl = [.3, 1.2]; o.cr = 0; }
       if (m.an === 'cast' || m.an === 'sup') { const k = clamp(f.t / (m.cast || 14), 0, 1); o.fa = [1.57 * k, 1.57]; o.ba = [1.4 * k, 1.57]; o.tl = .25 * k; o.cr = 8; o.fl = [.6, .3]; o.bl = [-.6, -.3]; }
     }
@@ -237,7 +244,11 @@
     const hg = c.createRadialGradient(hd[0] + 3 * s, hd[1] - 3, 2, hd[0], hd[1], 14); hg.addColorStop(0, pl.skin); hg.addColorStop(1, pl.skin2); c.fillStyle = hg; c.beginPath(); c.ellipse(hd[0], hd[1], 10.5, 12.5, 0, 0, TAU); c.fill();
     c.fillStyle = pl.hair; c.beginPath(); c.ellipse(hd[0] - s * 1.5, hd[1] - 6, 11.5, 8.5, 0, Math.PI, TAU); c.fill(); if (f.isP) { for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(hd[0] - s * (6 + i * 3), hd[1] - 8); c.lineTo(hd[0] - s * (18 + i * 5 + Math.sin(f.anim * .2 + i) * 3), hd[1] - 4 + i * 3); c.lineTo(hd[0] - s * (4 + i * 3), hd[1] - 4); c.fill(); } c.fillStyle = pl.band; c.fillRect(hd[0] - 11, hd[1] - 6, 22, 3.6); }
     c.strokeStyle = '#120a08'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(hd[0] + s * 1, hd[1] - 3); c.lineTo(hd[0] + s * 9, hd[1] - 1 + (f.st === 'hit' ? -2 : 1)); c.stroke();
-    if (f.boss) { for (const q of [-1, 1]) { c.fillStyle = '#c8a030'; c.beginPath(); c.moveTo(hd[0] + q * 9, hd[1] - 8); c.lineTo(hd[0] + q * 20, hd[1] - 30); c.lineTo(hd[0] + q * 4, hd[1] - 12); c.fill(); } glow(hd[0] + s * 6, hd[1] - 1, 8, '#ff4030', .9); c.fillStyle = '#ffd0b0'; c.fillRect(hd[0] + s * 4, hd[1] - 2, 5, 2.2); }
+    if (f.boss) { const v = G.lv % 4; c.fillStyle = v === 3 ? '#c8a030' : '#15101e';
+      if (v === 0) for (const q of [-1, 1]) { c.fillStyle = '#c8a030'; c.beginPath(); c.moveTo(hd[0] + q * 9, hd[1] - 8); c.lineTo(hd[0] + q * 20, hd[1] - 30); c.lineTo(hd[0] + q * 4, hd[1] - 12); c.fill(); }
+      if (v === 1) { c.beginPath(); c.ellipse(hd[0] - s * 3, hd[1] - 2, 14, 16, 0, 0, TAU); c.fill(); c.fillStyle = '#05030a'; c.beginPath(); c.ellipse(hd[0] + s * 3, hd[1], 8, 10, 0, 0, TAU); c.fill(); }
+      if (v === 2) { c.beginPath(); c.ellipse(hd[0], hd[1] - 2, 12.5, 14, 0, Math.PI, TAU); c.fill(); c.fillRect(hd[0] - 12, hd[1] - 2, 24, 5); c.beginPath(); c.moveTo(hd[0] - s * 10, hd[1] - 12); c.lineTo(hd[0] - s * 4, hd[1] - 32); c.lineTo(hd[0] + s * 4, hd[1] - 12); c.fill(); }
+      if (v === 3) for (let i = -1; i <= 1; i++) { c.beginPath(); c.moveTo(hd[0] + i * 8 - 4, hd[1] - 11); c.lineTo(hd[0] + i * 8, hd[1] - 26 + Math.abs(i) * 6); c.lineTo(hd[0] + i * 8 + 4, hd[1] - 11); c.fill(); } glow(hd[0] + s * 6, hd[1] - 1, 8, '#ff4030', .9); c.fillStyle = '#ffd0b0'; c.fillRect(hd[0] + s * 4, hd[1] - 2, 5, 2.2); }
     else { c.fillStyle = '#fff'; c.fillRect(hd[0] + s * 5, hd[1] - 2.5, 4, 2.5); c.fillStyle = '#1b130e'; c.fillRect(hd[0] + s * 7, hd[1] - 2.5, 2, 2.5); c.strokeStyle = '#7a3a2a'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(hd[0] + s * 3, hd[1] + 6); c.lineTo(hd[0] + s * 8, hd[1] + (f.st === 'hit' ? 8 : 5.6)); c.stroke(); }
     arm([sh[0] + s * 3, sh[1] - 6], o.fa, 0);
     c.restore();

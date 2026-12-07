@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mundo de Misión</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mundo de Misión</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rajdhani:wght@500;600;700&display=swap">
 <style>
@@ -1157,7 +1157,7 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
   }
   function startBossFight() {
     state = 'fight'; keys.l = keys.r = keys.j = keys.run = keys.a = false; player.vx = 0; shake = 8; sfx.boss();
-    window.MDMFight.start({ name: 'Rey Sombra', sky: TH.sky, accent: TH.pc, pc: TH.pc, level: mission, onEnd: win => {
+    window.MDMFight.start({ sky: TH.sky, accent: TH.pc, pc: TH.pc, level: mission, onEnd: win => {
       state = 'play';
       if (win) { player.invuln = 150; defeatBoss(); } else { player.invuln = 0; die(); }
     } });
@@ -1637,7 +1637,7 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
 
   // ---------- estilo caricatura: plataformas y enemigos ----------
   const INK = '#1d1530';
-  function outline(w) { ctx.lineWidth = w || 2.6; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.stroke(); }
+  function outline(w) { ctx.lineWidth = (w || 2.6) * .28; ctx.strokeStyle = 'rgba(6,4,14,.4)'; ctx.lineJoin = 'round'; ctx.stroke(); }
   function drawPlat(x, y, w) {
     const top = mission === 0 ? '#6fd04a' : (TH.pc || '#8bd05a'), body = mission === 0 ? '#b8743a' : ((TH.dc && TH.dc[1]) || '#8a7652');
     const X = x - 4, Y = y - 5, Wd = w + 8;
@@ -1923,6 +1923,8 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
     _blx.drawImage(cv, 0, 0, bw, bh);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = .26; ctx.drawImage(_bl, 0, 0, cv.width, cv.height);
     ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = .38; const cg = ctx.createLinearGradient(0, 0, 0, cv.height); cg.addColorStop(0, '#4a5fa8'); cg.addColorStop(1, '#ffb060'); ctx.fillStyle = cg; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.filter = 'saturate(.72) contrast(1.16) brightness(.94)'; ctx.drawImage(cv, 0, 0); ctx.filter = 'none';
+    const fg = ctx.createLinearGradient(0, cv.height * .45, 0, cv.height); fg.addColorStop(0, 'rgba(120,140,170,0)'); fg.addColorStop(1, 'rgba(20,24,40,.35)'); ctx.fillStyle = fg; ctx.fillRect(0, 0, cv.width, cv.height);
     ctx.restore();
   }
 
@@ -1951,5 +1953,5 @@ h1, .screen h2 { font-family: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet 
   requestAnimationFrame(frame);
 })();
 </script>
-<script src="fight.js"></script>
+<script src="fight.js?v=3"></script>
 </body></html>
