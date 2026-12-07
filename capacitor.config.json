@@ -2,10 +2,5 @@
   "appId": "com.mundodemision.juego",
   "appName": "MUNDO DE MISIÓN",
   "webDir": "www",
-  "bundledWebRuntime": false,
-  "server": {
-    "url": "https://glystv.github.io/MundoDeMision/",
-    "cleartext": false,
-    "androidScheme": "https"
-  }
+  "bundledWebRuntime": false
 }
